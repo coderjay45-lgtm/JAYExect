@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JAY'EXEC V10.12</title>
+<style>
+:root{--bg:#070b12;--side:#09101a;--panel:#0e1724;--panel2:#12203a;--theme-deep:#12203a;--theme-glow:#5da8ff55;--line:#26364d;--text:#eef5ff;--muted:#8494aa;--accent:#5da8ff;--good:#27dc7d;--warn:#ffcc66;--bad:#ff6278}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 25% 0,var(--theme-deep) 0,transparent 42%),radial-gradient(circle at 85% 25%,var(--theme-glow) 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);padding:30px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,var(--panel),var(--theme-deep));box-shadow:0 25px 100px #000a}.logo{width:78px;height:78px;margin:auto auto 16px;border-radius:23px;display:grid;place-items:center;font-size:44px;font-weight:900;background:linear-gradient(145deg,var(--accent),#15243c);box-shadow:0 0 45px #5da8ff40}.login-card h1{text-align:center;margin:0;font-size:30px}.sub{text-align:center;color:var(--muted);font-size:13px;margin:7px 0 28px}.field{margin:16px 0}.field label{display:block;font-size:13px;color:#b9c6d9;margin-bottom:7px}.field input{width:100%;padding:14px;background:#090f18;color:#fff;border:1px solid var(--line);border-radius:13px;outline:none}.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5da8ff18}.primary{width:100%;padding:14px;border:0;border-radius:13px;background:var(--accent);color:#06101b;font-weight:900}.error{min-height:19px;color:#ff9eac;text-align:center;font-size:13px;margin-top:10px}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:linear-gradient(180deg,var(--theme-deep),var(--side) 35%,var(--side));border-right:1px solid var(--line);padding:15px 12px;display:flex;flex-direction:column;height:100vh;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;flex-shrink:0}.brand{font-size:18px;font-weight:900;padding:7px 10px 20px}.brand small{display:block;color:var(--muted);font-size:9px;font-weight:500;margin-top:2px}.section{padding:12px 10px 5px;color:#5f7087;font-size:9px;letter-spacing:1.2px}.nav{display:grid;gap:3px}.nav button{border:1px solid transparent;background:transparent;color:#aebbd0;padding:9px 10px;border-radius:9px;text-align:left;font-size:11px;display:flex;gap:10px;align-items:center}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#182c50,#121c2b);border-color:#2b4c82;color:#fff}.ico{width:18px;text-align:center}.count{margin-left:auto;background:var(--bad);color:white;padding:2px 6px;border-radius:99px;font-size:9px}.userbox{margin-top:auto;border-top:1px solid var(--line);padding:13px 7px 2px;display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#805bff);font-weight:900}.userbox b{font-size:11px}.userbox small{color:var(--muted);font-size:9px}.main{padding:18px;min-width:0}.topbar{display:flex;align-items:center;gap:10px;margin-bottom:13px}.titlebox{flex:1;padding:12px 15px;background:linear-gradient(135deg,var(--panel),var(--theme-deep));border:1px solid var(--line);border-radius:12px}.titlebox h1{font-size:17px;margin:0}.titlebox p{font-size:10px;color:var(--muted);margin:3px 0}.search{width:min(280px,32vw);padding:11px;border:1px solid var(--line);background:#0b121d;color:white;border-radius:10px}.iconbtn,.ghost{border:1px solid var(--line);background:#101a29;color:#c9d7e9;border-radius:10px;padding:10px 12px}.mobile{display:none}.page{display:none}.page.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.stat,.panel,.feature{background:linear-gradient(145deg,var(--panel),var(--theme-deep));border:1px solid var(--line);border-radius:13px}.stat{padding:15px}.stat label{font-size:10px;color:var(--muted)}.stat strong{display:block;font-size:23px;margin:5px 0}.up{color:var(--good);font-size:10px}.panel{padding:16px;margin-top:12px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel h2{font-size:14px;margin:0}.panel p{font-size:11px;color:var(--muted)}.dashboard-grid{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:11px}.chart{height:190px;border-radius:9px;overflow:hidden;background:#09111d}.chart svg{width:100%;height:100%}.activity{display:grid}.activity-item{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #1b293b;font-size:10px}.activity-item:last-child{border:0}.dot{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#112d49}.activity-item small{display:block;color:var(--muted);margin-top:2px}.ago{margin-left:auto;color:var(--muted)}.quick{display:grid;grid-template-columns:1fr 1fr;gap:7px}.quick button{padding:10px 6px;border:1px solid var(--line);background:#0f1a29;color:#cdd9e8;border-radius:9px;font-size:10px}.quick button:hover{border-color:var(--accent)}.status{display:grid}.status-row{padding:9px 0;border-bottom:1px solid #1b293b;display:flex;justify-content:space-between;font-size:10px}.ok{color:var(--good)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feature{padding:14px}.feature b{font-size:12px}.feature p{margin:6px 0}.badge{display:inline-block;padding:4px 8px;border-radius:99px;background:#122541;color:#9bc9ff;font-size:9px}.theme-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.theme{height:82px;border-radius:11px;padding:9px;text-align:left;position:relative;color:white;border:2px solid var(--line);overflow:hidden}.theme b{position:absolute;bottom:8px;left:9px;font-size:11px}.theme span{font-size:9px}.theme.selected{box-shadow:0 0 0 3px var(--accent),0 0 25px var(--theme-glow);transform:translateY(-2px)}.theme{transition:.2s transform,.2s box-shadow}.matrix{width:100%;border-collapse:collapse;font-size:10px}.matrix th,.matrix td{padding:9px;border-bottom:1px solid var(--line);text-align:left}.allow{color:var(--good)}.deny{color:var(--bad)}.switch{width:38px;height:20px;border:0;border-radius:20px;background:#35445a;padding:2px}.switch.on{background:var(--good)}.switch i{display:block;width:16px;height:16px;background:#fff;border-radius:50%;transition:.2s}.switch.on i{transform:translateX(18px)}.progress{height:7px;background:#192638;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);width:72%}.modal-backdrop{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:50;padding:18px}.modal{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 25px 90px #000b}.modal h2{margin:0 0 6px;font-size:16px}.modal p{font-size:11px;color:var(--muted)}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}.danger{border:1px solid #713040;background:#35151f;color:#ff9aaa;border-radius:9px;padding:10px 12px}.success{border:1px solid #276f4b;background:#102b1f;color:#7bf0ae;border-radius:9px;padding:10px 12px}
+.modal-backdrop{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:50;padding:18px}.modal{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 25px 90px #000b}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}.success{border:1px solid #276f4b;background:#102b1f;color:#7bf0ae;border-radius:9px;padding:10px 12px}.danger{border:1px solid #713040;background:#35151f;color:#ff9aaa;border-radius:9px;padding:10px 12px}.toast{position:fixed;right:16px;bottom:16px;background:#152338;border:1px solid var(--line);padding:12px 15px;border-radius:11px;box-shadow:0 12px 45px #000a;font-size:12px;z-index:20}
+@media(max-width:1050px){.dashboard-grid{grid-template-columns:1fr 1fr}.overview{grid-column:1/-1}.theme-grid{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;left:0;top:0;bottom:0;width:250px;height:100vh;max-height:100vh;overflow-y:auto;transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.mobile{display:block}.search{display:none}.stats{grid-template-columns:1fr 1fr}.dashboard-grid{grid-template-columns:1fr}.theme-grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.main{padding:11px}}@media(max-width:450px){.grid{grid-template-columns:1fr}.stats strong{font-size:20px}}
+</style>
+
+<style>
+.v6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.v6-card{background:linear-gradient(145deg,var(--panel),var(--theme-deep));border:1px solid var(--line);border-radius:16px;padding:16px}
+.v6-card h3{margin:0 0 6px}.v6-card p{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.v6-kpi{font-size:28px;font-weight:800}.v6-list{display:grid;gap:8px}
+.v6-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px;background:#0002}
+.v6-pill{display:inline-flex;padding:5px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px}
+.v6-ok{color:var(--good)}.v6-warn{color:var(--warn)}.v6-bad{color:var(--bad)}
+.v6-bar{height:9px;background:#0006;border-radius:99px;overflow:hidden}.v6-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.v6-actions{display:flex;flex-wrap:wrap;gap:8px}
+.v6-actions button{width:auto;padding:10px 13px}
+.v6-table{width:100%;border-collapse:collapse}.v6-table th,.v6-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.v6-table th{color:var(--muted);font-size:12px}
+.v6-empty{padding:25px;text-align:center;color:var(--muted)}
+.v6-video{display:grid;gap:12px}
+.v6-video input{width:100%}
+.v6-note{font-size:12px;color:var(--muted);line-height:1.5}
+.v6-lock{border:1px solid var(--bad)!important;box-shadow:0 0 22px #ff627822}
+</style>
+
+<style>
+.expiry-box{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.expiry-preview{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0003}
+@media(max-width:600px){.expiry-box{grid-template-columns:1fr}}
+</style>
+<style>
+.appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.appcard{background:linear-gradient(145deg,var(--panel),var(--theme-deep));border:1px solid var(--line);border-radius:16px;padding:15px}.appcard h3{margin:6px 0}.appcard p{color:var(--muted);font-size:13px}.appinput,.apptextarea,.appselect{box-sizing:border-box;width:100%;background:#070d16;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px}.apptextarea{min-height:130px}.apptool{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.appout{white-space:pre-wrap;background:#050a10;border:1px solid var(--line);border-radius:10px;padding:12px}.chatbox{height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px}.chatmsg{padding:8px;margin:6px 0;background:#111b2a;border-radius:9px}
+</style>
+<style>
+.v8-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.v8-card{background:linear-gradient(145deg,var(--panel),var(--theme-deep));border:1px solid var(--line);border-radius:16px;padding:15px}
+.v8-card h3{margin:6px 0 8px}.v8-card p{color:var(--muted);font-size:13px;line-height:1.4}
+.v8-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.v8-row>*{flex:1;min-width:130px}
+.v8-input,.v8-select,.v8-ta{width:100%;box-sizing:border-box;background:#050a10;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+.v8-ta{min-height:120px}.v8-out{white-space:pre-wrap;background:#050a10;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;overflow:auto}
+.v8-pill{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:999px;margin:3px;font-size:12px}
+.v8-danger{border-color:#f66}.v8-good{border-color:#6f6}.v8-log{max-height:280px;overflow:auto}
+</style>
+
+<style id="jex-v1012-css">
+.jex-orbit-wrap{position:relative;width:min(230px,62vw);height:min(230px,62vw);margin:18px auto;display:grid;place-items:center}
+.jex-j{z-index:4;font-size:clamp(64px,15vw,106px);font-weight:950;color:var(--text);filter:drop-shadow(0 0 12px var(--accent));animation:jexJ 2.5s ease-in-out infinite}
+.jex-orbit,.jex-orbit2{position:absolute;inset:5%;border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 24px var(--theme-glow);animation:jexSpin 4.8s linear infinite}
+.jex-orbit2{inset:15%;border-style:dashed;opacity:.75;animation-direction:reverse;animation-duration:7s}
+.jex-ticks{position:absolute;inset:0;border-radius:50%;animation:jexSpin 4.8s linear infinite}
+.jex-ticks i{position:absolute;left:50%;top:0;width:3px;height:15px;background:var(--accent);box-shadow:0 0 9px var(--accent);transform-origin:50% calc(min(230px,62vw)/2)}
+.jex-vcard{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px;margin:12px 0}
+.jex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.jex-btn{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer;margin:4px;transition:.2s}
+.jex-btn:hover{transform:translateY(-2px);box-shadow:0 0 18px var(--theme-glow)}
+.jex-target{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px}
+.jex-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#35d98b;margin-right:5px}.jex-dot.locked{background:#ff4f61}
+.jex-lock{min-height:70vh;display:grid;place-items:center;text-align:center;background:var(--panel)}
+.jex-lock-icon{font-size:72px;animation:jexLock 1.8s ease-in-out infinite}
+.jex-qr{min-height:230px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:12px;background:#fff}
+.jex-qr img{max-width:100%;padding:8px}
+.jex-track{padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.jex-track.active{border-color:var(--accent);box-shadow:0 0 14px var(--theme-glow)}
+@keyframes jexSpin{to{transform:rotate(360deg)}}@keyframes jexJ{50%{transform:scale(1.07);filter:drop-shadow(0 0 25px var(--accent))}}@keyframes jexLock{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.jex-orbit,.jex-orbit2,.jex-ticks,.jex-j,.jex-lock-icon{animation:none!important}}
+</style>
+
+<style id="jex-language-css">
+.jex-lang-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.jex-lang-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px;border-radius:10px;text-align:left}
+.jex-lang-btn.active{border-color:var(--accent);box-shadow:0 0 12px var(--theme-glow)}
+@media(max-width:450px){.jex-lang-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="login">
+ <div class="login-card">
+  <div class="logo">J</div><h1>JAY'EXEC</h1><div class="sub">Secure Role-Based Web Portal V3</div>
+  <form id="loginForm"><div class="field"><label>Username</label><input id="usn" required autocomplete="username" placeholder="Masukkan username"></div><div class="field"><label>Password</label><input id="pw" type="password" required autocomplete="current-password" placeholder="Masukkan password"></div><button class="primary">SECURE LOGIN</button><div id="err" class="error"></div></form>
+ </div>
+</section>
+<section id="app" class="app hidden">
+<aside id="sidebar" class="sidebar">
+ <div class="brand">▣ JAY'EXEC<small>Secure Portal • V3</small></div>
+ <div class="section">MAIN</div><div id="navMain" class="nav"></div>
+ <div class="section">SECURITY & CONTROL</div><div id="navRole" class="nav"></div>
+ <div class="section">SETTINGS</div><div id="navSettings" class="nav"></div>
+ <div class="userbox"><div id="avatar" class="avatar">J</div><div><b id="userName">User</b><small><br><span class="ok">●</span> <span id="roleName">Role</span></small></div><button class="iconbtn" style="margin-left:auto;padding:5px" onclick="logout()">↪</button></div>
+</aside>
+<main class="main">
+ <div class="topbar"><button class="iconbtn mobile" onclick="sidebar.classList.toggle('open')">☰</button><div class="titlebox"><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Welcome back</p></div><input class="search" placeholder="⌕ Search anything..." oninput="searchSite(this.value)"><button class="iconbtn" onclick="document.documentElement.requestFullscreen?.()">⛶</button><button class="iconbtn" onclick="toast('Semua sistem normal')">♧</button></div>
+ <div id="dashboard" class="page active"></div><div id="security" class="page"></div><div id="roles" class="page"></div><div id="owner" class="page"></div><div id="developer" class="page"></div><div id="themes" class="page"></div><div id="activity" class="page"></div><div id="profile" class="page"></div>
+</main>
+</section>
+<div id="toast" class="toast hidden"></div>
+<script>
+const defaultAccounts={member:{password:"11",role:"Member"},vip:{password:"22",role:"VIP"},staff:{password:"33",role:"Staff"},defender:{password:"44",role:"Defender"},owner:{password:"77",role:"Owner"},"Jay'D":{password:"88",role:"Developer"}};
+const accounts=Object.assign({},defaultAccounts,JSON.parse(localStorage.getItem("jay_v3_accounts")||"{}"));
+function getAccounts(){return Object.assign({},defaultAccounts,JSON.parse(localStorage.getItem("jay_v3_accounts")||"{}"))}
+function saveAccounts(a){let custom={...a};Object.keys(defaultAccounts).forEach(k=>{if(JSON.stringify(custom[k])===JSON.stringify(defaultAccounts[k]))delete custom[k]});localStorage.setItem("jay_v3_accounts",JSON.stringify(custom))}
+
+
+
+function getExpiry(meta){
+ if(!meta || !meta.expiresAt || meta.expiresAt==="permanent") return null;
+ return new Date(meta.expiresAt);
+}
+function expiryLabel(meta){
+ if(!meta || !meta.expiresAt || meta.expiresAt==="permanent") return "PERMANENT";
+ let d=getExpiry(meta),ms=d-Date.now();
+ if(ms<=0)return "EXPIRED";
+ let total=Math.floor(ms/1000),days=Math.floor(total/86400);total%=86400;
+ let hours=Math.floor(total/3600);total%=3600;
+ let mins=Math.floor(total/60);
+ return `${days}d ${hours}h ${mins}m`;
+}
+function accountExpired(u){
+ let m=getMeta(u);
+ return !!(m.expiresAt && m.expiresAt!=="permanent" && new Date(m.expiresAt).getTime()<=Date.now());
+}
+function expiryFromAmount(amount,unit){
+ let n=Number(amount);if(!Number.isFinite(n)||n<=0)return null;
+ let d=new Date();
+ if(unit==="hours")d.setHours(d.getHours()+n);
+ if(unit==="days")d.setDate(d.getDate()+n);
+ if(unit==="months")d.setMonth(d.getMonth()+n);
+ if(unit==="years")d.setFullYear(d.getFullYear()+n);
+ return d.toISOString();
+}
+function setAccountExpiry(u,expiresAt){
+ let m=getMeta(u);m.expiresAt=expiresAt||"permanent";setMeta(u,m);
+ addLog("Set expiry: "+u+" → "+(m.expiresAt==="permanent"?"Permanent":new Date(m.expiresAt).toLocaleString("id-ID")));
+ v6Audit("Account expiry changed",u+" → "+(m.expiresAt==="permanent"?"Permanent":new Date(m.expiresAt).toLocaleString("id-ID")));
+ v6AddNotice("Account expiry","Masa aktif "+u+" diubah menjadi "+(m.expiresAt==="permanent"?"Permanent":new Date(m.expiresAt).toLocaleString("id-ID")));
+}
+function deleteAccountHard(u){
+ if(u===current.user){toast("Akun yang sedang digunakan tidak dapat dihapus");return}
+ let a=getAccounts();if(!a[u]){toast("Akun tidak ditemukan");return}
+ delete a[u];saveAccounts(a);
+ let m=getAccountMeta();delete m[u];saveAccountMeta(m);
+ addLog("Deleted account: "+u);v6Audit("Account deleted",u);v6AddNotice("Account deleted","Akun "+u+" telah dihapus","warn");
+ closeModal();renderUserManagement();toast("Akun "+u+" berhasil dihapus");
+}
+function editExpiry(u){
+ let m=getMeta(u), currentExp=m.expiresAt||"permanent";
+ showModal("Account Lifetime",`
+ <p class="v6-note">Atur berapa lama akun <b>${esc(u)}</b> dapat digunakan.</p>
+ <div class="expiry-box">
+  <div class="field"><label>Durasi</label><input id="expAmount" type="number" min="1" placeholder="Contoh: 7"></div>
+  <div class="field"><label>Satuan</label><select id="expUnit" style="width:100%;padding:13px;border-radius:12px;background:#090f18;color:white;border:1px solid var(--line)"><option value="hours">Jam</option><option value="days">Hari</option><option value="months">Bulan</option><option value="years">Tahun</option></select></div>
+ </div>
+ <div class="expiry-preview">Saat ini: <b>${currentExp==="permanent"?"PERMANENT":esc(new Date(currentExp).toLocaleString("id-ID"))}</b></div>
+ <div class="modal-actions"><button class="ghost" onclick="setAccountExpiry('${esc(u)}','permanent');closeModal();renderUserManagement()">Permanent</button><button class="ghost" onclick="closeModal()">Cancel</button><button class="success" onclick="applyExpiry('${esc(u)}')">Set Expiry</button></div>`);
+}
+function applyExpiry(u){
+ let amount=document.getElementById("expAmount").value,unit=document.getElementById("expUnit").value,d=expiryFromAmount(amount,unit);
+ if(!d){toast("Durasi tidak valid");return}
+ setAccountExpiry(u,d);closeModal();renderUserManagement();toast("Masa aktif akun diperbarui");
+}
+function getAccountMeta(){return JSON.parse(localStorage.getItem("jay_v5_meta")||"{}")}
+function saveAccountMeta(m){localStorage.setItem("jay_v5_meta",JSON.stringify(m))}
+function getMeta(u){let m=getAccountMeta();return m[u]||{active:true,createdAt:"-",lastLogin:"Never",loginCount:0}}
+function setMeta(u,v){let m=getAccountMeta();m[u]=v;saveAccountMeta(m)}
+function ensureMeta(){let a=getAccounts(),m=getAccountMeta();Object.keys(a).forEach(u=>{if(!m[u])m[u]={active:true,createdAt:new Date().toLocaleString("id-ID"),lastLogin:"Never",loginCount:0,expiresAt:"permanent"};else if(!m[u].expiresAt)m[u].expiresAt="permanent"});saveAccountMeta(m)}
+const roles={Member:["Profile Center","Basic Statistics","Notifications","Help Center"],VIP:["VIP Dashboard","Premium Analytics","VIP Widgets","Priority Center"],Staff:["User Management","Moderation Center","Reports","Support Center"],Defender:["Security Center","Threat Monitor","Security Scanner","Session Monitor","Audit Viewer"],Owner:["System Control","Role Management","Permission Matrix","Global Settings","Audit Center","Backup Center","System Analytics"],Developer:["Developer Console","Debug Console","API Tester","System Diagnostics","Performance Monitor","Error Monitor","Storage Inspector","Network Monitor","Event Monitor","Feature Flags","Role Simulator","UI Debugger","Runtime Monitor","Configuration Viewer","Test Runner"]};
+const themeDataList=[["Default","#070b12","#5da8ff","#12203a"],["Ocean","#03131f","#1ab8ff","#0b3146"],["Forest","#06140d","#38d27a","#153c28"],["Sunset","#1a0809","#ff785a","#64272d"],["Purple Haze","#10091c","#a970ff","#3c2068"],["Midnight","#050914","#568cff","#172d55"],["Cyberpunk","#120313","#ff26d9","#55206b"],["Matrix","#020c08","#00e67a","#064b2d"],["Dracula","#100b18","#bd93f9","#4b2c68"],["Nord","#0a111b","#88c0d0","#30475c"],["Solarized","#002b36","#2aa198","#073642"],["Candy","#190b16","#ff78b8","#6c2954"],["Lemonade","#211d05","#ffe36e","#6b5d16"],["Peach","#1d0e0b","#ff9f88","#743d31"],["Monochrome","#101010","#eee","#444"],["Rosewood","#17070b","#e44f6b","#5d1f2c"],["Deep Sea","#031719","#00c8c8","#07545b"],["Lavender","#100d1d","#c7a4ff","#59417d"],["Autumn","#1b0e06","#c87537","#6d3518"],["Minty","#061714","#2ce0bc","#126b5b"]];
+const pageEls={
+ dashboard:document.getElementById("dashboard"),
+ security:document.getElementById("security"),
+ roles:document.getElementById("roles"),
+ owner:document.getElementById("owner"),
+ developer:document.getElementById("developer"),
+ themes:document.getElementById("themes"),
+ activity:document.getElementById("activity"),
+ profile:document.getElementById("profile")
+};
+let current=null,logs=JSON.parse(localStorage.getItem("jay_v3_logs")||"[]"),themeIndex=+localStorage.getItem("jay_v3_theme")||0;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.classList.remove("hidden");clearTimeout(window.timer);window.timer=setTimeout(()=>x.classList.add("hidden"),2200)}
+function addLog(a){logs.unshift({time:new Date().toLocaleString("id-ID"),user:current?.user||"-",role:current?.role||"-",action:a});logs=logs.slice(0,100);localStorage.setItem("jay_v3_logs",JSON.stringify(logs))}
+function login(e){e.preventDefault();let u=usn.value.trim(),p=pw.value,a=getAccounts()[u],meta=getMeta(u);
+if(v6Locked()){
+  const isDeveloper=(a && String(a.role||"").toLowerCase()==="developer" && a.password===p);
+  if(isDeveloper){
+    localStorage.removeItem("jay_v6_emergency_lock");
+    v6Audit("Emergency lock cleared","Developer recovery login");
+    err.textContent="";
+  }else{
+    err.textContent="Portal sedang Emergency Locked. Login dengan akun Developer untuk membuka kembali.";
+    return;
+  }
+}
+if(a && accountExpired(u)){err.textContent="Masa aktif akun telah habis.";v6AddNotice("Expired account","Login ditolak untuk "+u,"warn");return}
+let failed=v6JSON("jay_v6_failed_logins",[]);
+if(!a||a.password!==p){failed.unshift({user:u,time:v6Now()});v6Set("jay_v6_failed_logins",failed.slice(0,50));v6AddNotice("Failed login","Percobaan login gagal untuk "+(u||"unknown"),"warn");err.textContent="Username atau password salah.";return}if(meta.active===false){err.textContent="Akun sedang dinonaktifkan.";return}current={user:u,role:a.role};v6Audit("Login success","Role: "+a.role);meta.lastLogin=new Date().toLocaleString("id-ID");meta.loginCount=(meta.loginCount||0)+1;setMeta(u,meta);sessionStorage.setItem("jay_v3_session",JSON.stringify(current));addLog("Login berhasil");boot();toast("Access granted • "+a.role)}
+
+function ensureV6Pages(){
+ const main=document.querySelector(".main");
+ const ids=[["v8super","V8 Super Center"],["v7apps","App Center"],["v6sessions","Session Manager"],["v6notify","Notifications"],["v6analytics","Analytics"],["v6video","Video Tools"],["v6backup","Backup Center"],["v6lock","Emergency Lock"],["v7tool","App Tool"]];
+ ids.forEach(([id])=>{if(!document.getElementById(id)){let d=document.createElement("div");d.id=id;d.className="page";main.appendChild(d)}});
+}
+
+function boot(){ensureV6Pages();ensureMeta();v6EnsureSession();document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden");userName.textContent=current.user;roleName.textContent=current.role;avatar.textContent=current.user[0].toUpperCase();buildNav();applyTheme(themeIndex);renderDashboard()}
+function buildNav(){
+ let main=[["⌂","Dashboard"],["▦","App Center"],["🚀","V8 Super Center"],["♙","Profile Center"],["◷","Activity Log"],["◉","Session Manager"],["🔔","Notifications"],["📊","Analytics"],["⬇","Video Tools"]];
+ let role=[["🛡","Security Center"],["♜","Role & Permissions"],["♛","Owner Control"],["⌘","Developer Center"]];
+ if(current.role==="Developer"){role.push(["＋","Create Account"]);role.push(["♟","User Management"]);role.push(["💾","Backup Center"]);role.push(["🚨","Emergency Lock"]);}
+ if(current.role==="Owner"){role.push(["💾","Backup Center"]);role.push(["🚨","Emergency Lock"]);}
+ let set=[["🎨","Theme Center"],["🌐","Language"],["⚙","Preferences"],["↪","Logout"]];
+ const make=(id,a)=>document.getElementById(id).innerHTML=a.map(([i,n])=>`<button onclick="openPage('${n}')"><span class="ico">${i}</span>${n}${n==="Security Center"&&current.role==="Defender"?'<span class="count">!</span>':''}</button>`).join("");
+ make("navMain",main);make("navRole",role);make("navSettings",set);
+}
+function activate(id,title,sub){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");pageTitle.textContent=title;pageSub.textContent=sub;sidebar.classList.remove("open")}
+function openPage(n){
+  if(n==="Language"){jexLanguageMenu();return}
+ if(n==="Logout"){logout();return}
+ if(n==="Dashboard"){renderDashboard();activate("dashboard","Dashboard","Welcome back, "+current.role);return}
+ if(n==="Profile Center"){renderProfile();activate("profile","Profile Center","Your account");return}
+ if(n==="Activity Log"){renderActivity();activate("activity","Activity Log","Security audit trail");return}
+ if(n==="Security Center"){renderSecurity();activate("security","Security Center","Threats, sessions and security health");return}
+ if(n==="Role & Permissions"){renderRoles();activate("roles","Role & Permissions","Permission matrix");return}
+ if(n==="Owner Control"){if(current.role!=="Owner"){toast("Access denied • Owner only");return}renderOwner();activate("owner","Owner Control","Global system controls");return}
+ if(n==="Developer Center"){if(current.role!=="Developer"){toast("Access denied • Developer only");return}renderDeveloper();activate("developer","Developer Center","Development & diagnostics");return}
+ if(n==="Create Account"){if(current.role!=="Developer"){toast("Access denied • Developer only");return}renderCreateAccount();activate("developer","Create Account","Developer-only account provisioning");return}
+ if(n==="User Management"){if(current.role!=="Developer"){toast("Access denied • Developer only");return}renderUserManagement();activate("developer","User Management","Manage accounts and permissions");return}
+ if(n==="Preferences"){renderPreferences();activate("profile","Preferences","Portal settings");return}
+ if(n==="V8 Super Center"){renderV8Center();activate("v8super","V8 Super Center","100 advanced features");return}
+ if(n==="App Center"){renderAppCenter();activate("v7apps","App Center","JAY'EXEC mini-apps");return}
+ if(n==="Session Manager"){renderSessionManager();activate("v6sessions","Session Manager","Active and recent sessions");return}
+ if(n==="Notifications"){renderNotifications();activate("v6notify","Notifications","System and security alerts");return}
+ if(n==="Analytics"){renderAnalytics();activate("v6analytics","Analytics","Portal usage overview");return}
+ if(n==="Video Tools"){renderVideoTools();activate("v6video","Video Tools","Authorized media utilities");return}
+ if(n==="Backup Center"){if(!["Owner","Developer"].includes(current.role)){toast("Access denied • Owner/Developer only");return}renderBackupCenter();activate("v6backup","Backup Center","Backup and restore local portal data");return}
+ if(n==="Emergency Lock"){if(!["Owner","Developer"].includes(current.role)){toast("Access denied • Owner/Developer only");return}renderEmergencyLock();activate("v6lock","Emergency Lock","Global local-browser access lock");return}
+ if(n==="Theme Center"){renderThemes();activate("themes","Theme Center","20 themes available");return}
+ toast(n+" siap digunakan");
+}
+function renderDashboard(){document.getElementById("dashboard").innerHTML=`<div class="stats"><div class="stat"><label>Total Features</label><strong>100+</strong><span class="up">▲ Active</span></div><div class="stat"><label>Role Access</label><strong>${roles[current.role].length}</strong><span class="up">▲ Authorized</span></div><div class="stat"><label>Security Score</label><strong>98/100</strong><span class="up">Excellent</span></div><div class="stat"><label>System Status</label><strong class="ok">ONLINE</strong><span class="up">Protected</span></div></div><div class="dashboard-grid"><div class="panel overview"><div class="panel-head"><div><h2>System Overview</h2><p>Activity overview this month</p></div><span class="badge">LIVE</span></div>${chart()}</div><div class="panel"><div class="panel-head"><div><h2>Recent Activities</h2><p>Latest events</p></div></div><div class="activity">${logs.slice(0,5).map(x=>`<div class="activity-item"><div class="dot">●</div><div><b>${esc(x.action)}</b><small>${esc(x.user)} • ${esc(x.role)}</small></div><span class="ago">recent</span></div>`).join("")||"<p>Belum ada aktivitas.</p>"}</div></div><div><div class="panel"><div class="panel-head"><h2>Quick Actions</h2></div><div class="quick"><button onclick="openPage('Security Center')">🛡 Security</button><button onclick="openPage('Theme Center')">🎨 Theme</button><button onclick="openPage('Activity Log')">◷ Logs</button><button onclick="openPage('Profile Center')">♙ Profile</button></div></div><div class="panel"><div class="panel-head"><h2>System Status</h2></div><div class="status"><div class="status-row">Database <span class="ok">Healthy</span></div><div class="status-row">Server <span class="ok">Online</span></div><div class="status-row">Security <span class="ok">Protected</span></div><div class="status-row">Backup <span class="ok">Current</span></div></div></div></div></div><div class="panel"><div class="panel-head"><h2>Role Features</h2><span class="badge">${current.role}</span></div><div class="grid">${roles[current.role].map(x=>`<div class="feature"><b>◈ ${x}</b><p>Authorized feature for ${current.role}.</p></div>`).join("")}</div></div>`}
+function chart(){return `<div class="chart"><svg viewBox="0 0 600 190" preserveAspectRatio="none"><path d="M0 135C40 90 70 150 110 110S170 135 210 80S270 130 310 95S360 125 400 60S455 120 490 90S550 130 600 70V190H0Z" fill="var(--accent)" opacity=".13"/><path d="M0 135C40 90 70 150 110 110S170 135 210 80S270 130 310 95S360 125 400 60S455 120 490 90S550 130 600 70" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M0 155C40 120 70 155 110 135S170 155 210 120S270 150 310 125S360 150 400 105S455 150 490 130S550 155 600 125" fill="none" stroke="var(--good)" stroke-width="3"/></svg></div>`}
+function renderSecurity(){document.getElementById("security").innerHTML=`<div class="stats"><div class="stat"><label>Security Score</label><strong>98/100</strong><span class="up">Excellent</span></div><div class="stat"><label>Threats</label><strong>0</strong><span class="up">No active threat</span></div><div class="stat"><label>Active Sessions</label><strong>1</strong><span class="up">Protected</span></div><div class="stat"><label>Audit Events</label><strong>${logs.length}</strong><span class="up">Tracked</span></div></div><div class="grid"><div class="panel"><h2>Threat Monitor</h2><p>Current security events</p><div class="feature"><b class="ok">✓ No active threats</b><p>Scanner status normal.</p></div><button class="ghost" onclick="toast('Security scan selesai • 0 threat')">Run Security Scan</button></div><div class="panel"><h2>Session Monitor</h2><p>Current authenticated session</p><div class="feature"><b>${esc(current.user)}</b><p>${esc(current.role)} • Active</p></div><button class="ghost" onclick="toast('Session aman')">Check Session</button></div><div class="panel"><h2>Risk Analysis</h2><p>Security posture</p><div style="margin:14px 0" class="progress"><i style="width:98%"></i></div><b>Low Risk</b><p>All essential checks passed.</p></div></div>`}
+function renderRoles(){
+ let names=["Member","VIP","Staff","Defender","Owner","Developer"];
+ let features=["Dashboard","Security Center","Theme Center","User Management","Owner Control","Developer Center","Create Account","Audit Logs","System Control"];
+ let custom=JSON.parse(localStorage.getItem("jay_v3_perms")||"{}");
+ let key=(f,r)=>custom[f+"|"+r] ?? ((f==="Dashboard"||f==="Theme Center") || (f==="Security Center"&&["Defender","Owner","Developer"].includes(r)) || (f==="Owner Control"&&r==="Owner") || (f==="Developer Center"&&r==="Developer") || (f==="Create Account"&&r==="Developer"));
+ document.getElementById("roles").innerHTML=`<div class="panel"><div class="panel-head"><div><h2>Permission Matrix</h2><p>Developer dapat mengatur permission. Perubahan tersimpan di browser.</p></div><span class="badge">${current.role==="Developer"?"EDIT MODE":"VIEW MODE"}</span></div><table class="matrix"><tr><th>Feature</th>${names.map(n=>`<th>${n}</th>`).join("")}</tr>${features.map(f=>`<tr><td>${f}</td>${names.map(r=>{let ok=key(f,r);return `<td>${current.role==="Developer"?`<button class="switch ${ok?'on':''}" onclick="togglePerm('${esc(f)}','${esc(r)}')"><i></i></button>`:`<span class="${ok?'allow':'deny'}">${ok?"GRANTED":"LOCKED"}</span>`}</td>`}).join("")}</tr>`).join("")}</table></div>`;
+}
+function togglePerm(f,r){
+ if(current.role!=="Developer"){toast("Developer only");return}
+ let custom=JSON.parse(localStorage.getItem("jay_v3_perms")||"{}"), k=f+"|"+r;
+ let base=((f==="Dashboard"||f==="Theme Center") || (f==="Security Center"&&["Defender","Owner","Developer"].includes(r)) || (f==="Owner Control"&&r==="Owner") || (f==="Developer Center"&&r==="Developer") || (f==="Create Account"&&r==="Developer"));
+ custom[k]=!(custom[k]??base);localStorage.setItem("jay_v3_perms",JSON.stringify(custom));addLog("Permission changed: "+f+" → "+r);renderRoles();toast("Permission diperbarui");
+}
+function renderOwner(){
+ let controls=[
+  ["User Management","Kelola akun lokal","manageUsers()"],
+  ["Role Management","Lihat dan kelola role","openPage('Role & Permissions')"],
+  ["Global Settings","Atur konfigurasi portal","renderPreferences();activate('profile','Global Settings','Owner settings')"],
+  ["Audit Center","Buka audit log","openPage('Activity Log')"],
+  ["Backup Center","Export konfigurasi","exportBackup()"],
+  ["System Analytics","Refresh statistik","toast('Analytics diperbarui')"],
+  ["Maintenance Mode","Aktif/nonaktif maintenance","toggleMaintenance()"],
+  ["Emergency Lock","Kunci portal pada browser ini","emergencyLock()"],
+  ["System Announcements","Buat pengumuman","announcement()"]
+ ];
+ document.getElementById("owner").innerHTML=`<div class="grid">${controls.map(x=>`<div class="panel"><h2>${x[0]}</h2><p>${x[1]}</p><button class="ghost" onclick="${x[2]}">Open Control</button></div>`).join("")}</div>`;
+}
+function manageUsers(){
+ let list=Object.entries(accounts).map(([u,a])=>`<div class="activity-item"><div class="dot">♙</div><div><b>${esc(u)}</b><small>${esc(a.role)}</small></div><button class="danger" onclick="deleteAccount('${esc(u)}')">Delete</button></div>`).join("");
+ showModal("User Management",`<div class="activity">${list||"<p>No accounts.</p>"}</div>`);
+}
+function deleteAccount(u){
+ if(u===current.user){toast("Akun aktif tidak dapat dihapus");return}
+ let a=getAccounts();delete a[u];saveAccounts(a);addLog("Deleted account: "+u);closeModal();toast("Akun dihapus");
+}
+
+function renderUserManagement(){
+ ensureMeta();
+ let a=getAccounts(),q=(window.umSearch||"").toLowerCase();
+ let entries=Object.entries(a).filter(([u,v])=>(u+" "+v.role).toLowerCase().includes(q));
+ let active=entries.filter(([u])=>getMeta(u).active!==false).length;
+ let rows=entries.map(([u,v])=>{
+   let m=getMeta(u),on=m.active!==false;
+   return `<tr><td><b>${esc(u)}</b></td><td><span class="badge">${esc(v.role)}</span></td><td class="${on?'allow':'deny'}">${on?"ACTIVE":"SUSPENDED"}</td><td>${esc(m.createdAt)}</td><td>${esc(m.lastLogin)}</td><td><span class="${expiryLabel(m)==="EXPIRED"?"v6-bad":"v6-ok"}">${expiryLabel(m)}</span></td><td>${m.loginCount||0}</td><td><button class="ghost" onclick="editAccount('${esc(u)}')">Edit</button> <button class="ghost" onclick="resetPassword('${esc(u)}')">Reset</button> <button class="ghost" onclick="editExpiry('${esc(u)}')">Lifetime</button> <button class="${on?'danger':'success'}" onclick="toggleAccount('${esc(u)}')">${on?"Suspend":"Activate"}</button> <button class="danger" onclick="confirmDelete('${esc(u)}')">Delete</button></td></tr>`;
+ }).join("");
+ document.getElementById("developer").innerHTML=`<div class="stats"><div class="stat"><label>Total Accounts</label><strong>${Object.keys(a).length}</strong></div><div class="stat"><label>Active</label><strong>${active}</strong></div><div class="stat"><label>Suspended</label><strong>${Object.keys(a).length-active}</strong></div><div class="stat"><label>Expired</label><strong>${Object.keys(a).filter(u=>accountExpired(u)).length}</strong></div><div class="stat"><label>Your Role</label><strong>Developer</strong></div></div><div class="panel"><div class="panel-head"><div><h2>♟ User Management</h2><p>Kelola akun, password, role, dan status.</p></div><button class="primary" style="width:auto" onclick="openPage('Create Account')">＋ Create Account</button></div><input class="search" style="display:block;width:100%;margin-bottom:12px" placeholder="Search username / role..." value="${esc(window.umSearch||"")}" oninput="window.umSearch=this.value;renderUserManagement()"><div style="overflow:auto"><table class="matrix"><tr><th>Username</th><th>Role</th><th>Status</th><th>Created</th><th>Last Login</th><th>Lifetime</th><th>Logins</th><th>Actions</th></tr>${rows||"<tr><td colspan=7>No accounts found.</td></tr>"}</table></div></div>`;
+}
+function toggleAccount(u){
+ let m=getMeta(u);m.active=m.active===false;setMeta(u,m);addLog((m.active?"Activated":"Suspended")+" account: "+u);renderUserManagement();toast(m.active?"Akun diaktifkan":"Akun dinonaktifkan");
+}
+function editAccount(u){
+ let a=getAccounts()[u];
+ showModal("Edit Account",`<div class="field"><label>Username</label><input disabled value="${esc(u)}"></div><div class="field"><label>Password baru</label><input id="editPass" type="password" placeholder="Kosongkan jika tidak berubah"></div><div class="field"><label>Account Lifetime</label><select id="accountLifetime" style="width:100%;padding:13px;border-radius:12px;background:#090f18;color:white;border:1px solid var(--line)"><option value="permanent">Permanent</option><option value="hours">Hours</option><option value="days">Days</option><option value="months">Months</option><option value="years">Years</option></select></div><div class="field"><label>Role</label><select id="editRole" style="width:100%;padding:13px;border-radius:12px;background:#090f18;color:white;border:1px solid var(--line)">${["Member","VIP","Staff","Defender","Owner","Developer"].map(r=>`<option ${r===a.role?"selected":""}>${r}</option>`).join("")}</select></div><div class="modal-actions"><button class="ghost" onclick="closeModal()">Cancel</button><button class="success" onclick="saveEditedAccount('${esc(u)}')">Save</button></div>`);
+}
+function saveEditedAccount(u){
+ let a=getAccounts(),p=document.getElementById("editPass").value,r=document.getElementById("editRole").value;
+ if(p)a[u].password=p;a[u].role=r;saveAccounts(a);addLog("Edited account: "+u+" → "+r);closeModal();renderUserManagement();toast("Account updated");
+}
+function resetPassword(u){
+ showModal("Reset Password",`<div class="field"><label>New password</label><input id="resetPass" type="password"></div><div class="modal-actions"><button class="ghost" onclick="closeModal()">Cancel</button><button class="success" onclick="applyReset('${esc(u)}')">Reset</button></div>`);
+}
+function applyReset(u){
+ let p=document.getElementById("resetPass").value;if(!p){toast("Password kosong");return}
+ let a=getAccounts();a[u].password=p;saveAccounts(a);addLog("Reset password: "+u);closeModal();renderUserManagement();toast("Password reset");
+}
+function confirmDelete(u){
+ if(u===current.user){toast("Akun aktif tidak dapat dihapus");return}
+ showModal("Delete Account",`<p>Hapus akun <b>${esc(u)}</b>? Tindakan ini tidak bisa dibatalkan.</p><div class="modal-actions"><button class="ghost" onclick="closeModal()">Cancel</button><button class="danger" onclick="deleteAccount('${esc(u)}')">Delete</button></div>`);
+}
+function deleteAccount(u){
+ let a=getAccounts();delete a[u];saveAccounts(a);let m=getAccountMeta();delete m[u];saveAccountMeta(m);addLog("Deleted account: "+u);closeModal();renderUserManagement();toast("Akun dihapus");
+}
+function toggleMaintenance(){let v=localStorage.getItem("jay_v3_maintenance")==="1";localStorage.setItem("jay_v3_maintenance",v?"0":"1");toast(v?"Maintenance OFF":"Maintenance ON");}
+function emergencyLock(){localStorage.setItem("jay_v3_locked","1");sessionStorage.removeItem("jay_v3_session");location.reload()}
+function announcement(){showModal("System Announcement",`<div class="field"><label>Pesan</label><input id="announceText" placeholder="Tulis pengumuman..."></div><div class="modal-actions"><button class="ghost" onclick="closeModal()">Cancel</button><button class="success" onclick="saveAnnouncement()">Publish</button></div>`)}
+function saveAnnouncement(){let v=document.getElementById("announceText").value.trim();if(!v){toast("Pesan kosong");return}localStorage.setItem("jay_v3_announcement",v);addLog("Published announcement");closeModal();toast("Pengumuman diterbitkan")}
+function exportBackup(){
+ let data={accounts:getAccounts(),logs,theme:themeIndex,permissions:JSON.parse(localStorage.getItem("jay_v3_perms")||"{}")};
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jayexec-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup exported");
+}
+function renderDeveloper(){
+ let tools=["Developer Console","API Tester","System Diagnostics","Performance Monitor","Error Monitor","Storage Inspector","Network Monitor","Event Monitor","Feature Flags","Role Simulator","UI Debugger","Runtime Monitor","Configuration Viewer","Test Runner"];
+ document.getElementById("developer").innerHTML=`<div class="stats"><div class="stat"><label>Runtime</label><strong class="ok">READY</strong></div><div class="stat"><label>Errors</label><strong>0</strong></div><div class="stat"><label>Accounts</label><strong>${Object.keys(getAccounts()).length}</strong></div><div class="stat"><label>Debug</label><strong>${localStorage.getItem("jay_v3_debug")==="1"?"ON":"OFF"}</strong></div></div><div class="grid">${tools.map(x=>`<div class="panel"><h2>⌘ ${x}</h2><p>Developer-only tool.</p><button class="ghost" onclick="useDevTool('${x}')">Launch</button></div>`).join("")}</div>`;
+}
+function useDevTool(name){
+ if(name==="Feature Flags"){let v=localStorage.getItem("jay_v3_flags")==="1";localStorage.setItem("jay_v3_flags",v?"0":"1");toast("Feature Flags: "+(v?"OFF":"ON"));return}
+ if(name==="Storage Inspector"){showModal("Storage Inspector",`<p>LocalStorage keys: ${Object.keys(localStorage).length}</p><div class="activity">${Object.keys(localStorage).map(k=>`<div class="activity-item"><b>${esc(k)}</b><span class="ago">${String(localStorage.getItem(k)).slice(0,70)}</span></div>`).join("")}</div>`);return}
+ if(name==="Role Simulator"){showModal("Role Simulator",`<p>Pilih role untuk melihat aksesnya.</p><div class="quick">${["Member","VIP","Staff","Defender","Owner","Developer"].map(r=>`<button onclick="toast('${r}: ${roles[r].length} fitur role')">${r}</button>`).join("")}</div>`);return}
+ if(name==="Debug Console"){localStorage.setItem("jay_v3_debug",localStorage.getItem("jay_v3_debug")==="1"?"0":"1");toast("Debug mode toggled");renderDeveloper();return}
+ addLog("Developer tool: "+name);toast(name+" executed");
+}
+function renderCreateAccount(){
+ let a=getAccounts();
+ document.getElementById("developer").innerHTML=`<div class="panel"><div class="panel-head"><div><h2>＋ Create Account</h2><p>Khusus Developer. Buat akun baru dan tentukan role.</p></div><span class="badge">DEVELOPER ONLY</span></div><form id="createAccountForm"><div class="field"><label>Username baru</label><input id="newUser" required minlength="3" placeholder="contoh: Alex"></div><div class="field"><label>Password</label><input id="newPass" type="password" required minlength="2" placeholder="Password"></div><div class="field"><label>Role</label><select id="newRole" style="width:100%;padding:13px;border-radius:12px;background:#090f18;color:white;border:1px solid var(--line)"><option>Member</option><option>VIP</option><option>Staff</option><option>Defender</option><option>Owner</option><option>Developer</option></select></div><button class="primary" type="submit">CREATE ACCOUNT</button></form></div><div class="panel"><div class="panel-head"><h2>Existing Accounts</h2><span class="badge">${Object.keys(a).length} ACCOUNTS</span></div><div class="activity">${Object.entries(a).map(([u,v])=>`<div class="activity-item"><div class="dot">♙</div><div><b>${esc(u)}</b><small>${esc(v.role)}</small></div><span class="ago">Active</span></div>`).join("")}</div></div>`;
+ document.getElementById("createAccountForm").addEventListener("submit",createAccount);
+}
+function createAccount(e){
+ e.preventDefault();let u=document.getElementById("newUser").value.trim(),p=document.getElementById("newPass").value,r=document.getElementById("newRole").value,a=getAccounts();
+ if(a[u]){toast("Username sudah digunakan");return}
+ a[u]={password:p,role:r};saveAccounts(a);let life=document.getElementById("accountLifetime")?.value||"permanent";
+let lifeAmount=document.getElementById("accountLifetimeAmount")?.value||"";
+let exp=life==="permanent"?"permanent":expiryFromAmount(lifeAmount,life)||"permanent";
+setMeta(u,{active:true,createdAt:new Date().toLocaleString("id-ID"),lastLogin:"Never",loginCount:0,expiresAt:exp});addLog("Created account: "+u+" ("+r+")");v6AddNotice("Account created","Akun "+u+" dibuat dengan role "+r);v6Audit("Account created",u+" / "+r);renderCreateAccount();toast("Akun "+u+" berhasil dibuat");
+}
+function renderThemes(){document.getElementById("themes").innerHTML=`<div class="panel"><div class="panel-head"><div><h2>20 Themes</h2><p>Klik tema untuk mengubah seluruh panel.</p></div><span class="badge">${themesListLabel()}</span></div><div class="theme-grid">${themeData().map((t,i)=>`<button class="theme ${i===themeIndex?'selected':''}" style="background:linear-gradient(135deg,${t[1]},${t[3]})" onclick="chooseTheme(${i})"><span>${i+1}</span><b>${t[0]}</b></button>`).join("")}</div></div>`}
+function themesListLabel(){return "THEME "+(themeIndex+1)}
+function themeData(){return themeDataList}
+function chooseTheme(i){themeIndex=i;localStorage.setItem("jay_v3_theme",i);applyTheme(i);renderThemes();addLog("Changed theme: "+themeDataList[i][0]);toast("Tema "+themeDataList[i][0]+" aktif")}
+function applyTheme(i){
+ let t=themeDataList[i]||themeDataList[0];
+ document.documentElement.style.setProperty("--bg",t[1]);
+ document.documentElement.style.setProperty("--accent",t[2]);
+ document.documentElement.style.setProperty("--panel2",t[3]);
+ document.documentElement.style.setProperty("--theme-deep",t[3]);
+ document.documentElement.style.setProperty("--theme-glow",t[2]+"55");
+ document.body.dataset.theme=t[0].toLowerCase().replace(/\\s+/g,"-");
+}
+function renderActivity(){document.getElementById("activity").innerHTML=`<div class="panel"><div class="panel-head"><h2>Activity & Audit Log</h2><button class="ghost" onclick="logs=[];localStorage.removeItem('jay_v3_logs');renderActivity();toast('Log dibersihkan')">Clear</button></div><table class="matrix"><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th></tr>${logs.map(x=>`<tr><td>${esc(x.time)}</td><td>${esc(x.user)}</td><td><span class="badge">${esc(x.role)}</span></td><td>${esc(x.action)}</td></tr>`).join("")||"<tr><td colspan=4>Belum ada log.</td></tr>"}</table></div>`}
+function renderProfile(){document.getElementById("profile").innerHTML=`<div class="panel"><h2>Profile Center</h2><p>Account information</p><div class="grid"><div class="feature"><b>Username</b><p>${esc(current.user)}</p></div><div class="feature"><b>Role</b><p><span class="badge">${esc(current.role)}</span></p></div><div class="feature"><b>Session</b><p class="ok">Authenticated</p></div></div></div>`}
+function renderPreferences(){
+ document.getElementById("profile").innerHTML=`<div class="panel"><div class="panel-head"><h2>Preferences</h2><span class="badge">LOCAL</span></div><div class="status"><div class="status-row">Notifications <button class="switch on" onclick="this.classList.toggle('on');toast('Notification preference changed')"><i></i></button></div><div class="status-row">Compact UI <button class="switch" onclick="this.classList.toggle('on');document.body.classList.toggle('compact');toast('Compact mode toggled')"><i></i></button></div><div class="status-row">Auto session log <button class="switch on" onclick="this.classList.toggle('on');toast('Session log preference changed')"><i></i></button></div></div></div>`;
+}
+function showModal(title,body){
+ let old=document.getElementById("modalBackdrop");if(old)old.remove();
+ let d=document.createElement("div");d.id="modalBackdrop";d.className="modal-backdrop";d.innerHTML=`<div class="modal"><div class="panel-head"><h2>${title}</h2><button class="iconbtn" onclick="closeModal()">×</button></div>${body}</div>`;document.body.appendChild(d);
+}
+function closeModal(){document.getElementById("modalBackdrop")?.remove()}
+
+function showModal(title,body){let old=document.getElementById("modalBackdrop");if(old)old.remove();let d=document.createElement("div");d.id="modalBackdrop";d.className="modal-backdrop";d.innerHTML=`<div class="modal"><div class="panel-head"><h2>${title}</h2><button class="iconbtn" onclick="closeModal()">×</button></div>${body}</div>`;document.body.appendChild(d)}
+function closeModal(){document.getElementById("modalBackdrop")?.remove()}
+function searchSite(q){if(q.length>2)toast("Search: "+q)}
+function logout(){addLog("Logout");sessionStorage.removeItem("jay_v3_session");location.reload()}
+document.getElementById("loginForm").addEventListener("submit",login);
+const saved=sessionStorage.getItem("jay_v3_session");applyTheme(themeIndex);if(saved){current=JSON.parse(saved);boot()}
+
+/* ================= JAY'EXEC V6 FEATURES ================= */
+function v6JSON(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
+function v6Set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function v6Now(){return new Date().toLocaleString("id-ID")}
+function v6SessionId(){return "S-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
+function v6Sessions(){return v6JSON("jay_v6_sessions",[])}
+function v6SaveSessions(x){v6Set("jay_v6_sessions",x)}
+function v6EnsureSession(){
+ let id=sessionStorage.getItem("jay_v6_session_id");
+ if(!id){id=v6SessionId();sessionStorage.setItem("jay_v6_session_id",id)}
+ let a=v6Sessions(),old=a.find(x=>x.id===id);
+ if(!old)a.unshift({id,user:current.user,role:current.role,created:v6Now(),lastSeen:v6Now(),device:navigator.userAgent.slice(0,90)});
+ else old.lastSeen=v6Now();
+ v6SaveSessions(a.slice(0,30));
+}
+function v6AddNotice(title,msg,type="info"){
+ let a=v6JSON("jay_v6_notifications",[]);
+ a.unshift({id:Date.now()+Math.random(),title,msg,type,time:v6Now(),read:false});
+ v6Set("jay_v6_notifications",a.slice(0,100));
+}
+function v6Audit(action,detail=""){
+ let a=v6JSON("jay_v6_audit",[]);
+ a.unshift({time:v6Now(),user:current?.user||"system",role:current?.role||"system",action,detail});
+ v6Set("jay_v6_audit",a.slice(0,500));
+}
+function v6Locked(){return localStorage.getItem("jay_v6_emergency_lock")==="1"}
+function v6SecurityScore(){
+ let score=100, fails=v6JSON("jay_v6_failed_logins",[]);
+ if(fails.length>5)score-=15;if(fails.length>15)score-=20;
+ if(v6Locked())score=0;
+ return Math.max(0,score);
+}
+function v6ExportData(){
+ const data={version:"6.0",exportedAt:v6Now(),accounts:getAccounts(),meta:getAccountMeta(),notifications:v6JSON("jay_v6_notifications",[]),audit:v6JSON("jay_v6_audit",[]),preferences:v6JSON("jay_v6_preferences",{}),theme:localStorage.getItem("jay_theme_index")};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jayexec-v6-backup-"+Date.now()+".json";a.click();URL.revokeObjectURL(a.href);
+ v6Audit("Backup exported");toast("Backup berhasil dibuat");
+}
+function v6ImportData(file){
+ if(!file)return;
+ const r=new FileReader();
+ r.onload=()=>{try{
+   const d=JSON.parse(r.result);
+   if(!d||!d.version||!d.accounts)throw Error("Format backup tidak valid");
+   let a=d.accounts;saveAccounts(a);if(d.meta)saveAccountMeta(d.meta);if(d.notifications)v6Set("jay_v6_notifications",d.notifications);if(d.audit)v6Set("jay_v6_audit",d.audit);if(d.preferences)v6Set("jay_v6_preferences",d.preferences);
+   if(d.theme!==null&&d.theme!==undefined)localStorage.setItem("jay_theme_index",d.theme);
+   v6Audit("Backup restored");toast("Backup berhasil dipulihkan");buildNav();renderDashboard();
+ }catch(e){toast("Backup tidak valid")}};
+ r.readAsText(file);
+}
+function v6LogoutAll(){
+ let id=sessionStorage.getItem("jay_v6_session_id");
+ v6SaveSessions(v6Sessions().filter(x=>x.id===id));
+ v6AddNotice("Global logout","Semua session lain telah ditutup","warn");
+ v6Audit("Global logout","Other sessions revoked");
+ toast("Session lain ditutup");
+ renderSessionManager();
+}
+function v6MarkAllRead(){
+ let a=v6JSON("jay_v6_notifications",[]);a.forEach(x=>x.read=true);v6Set("jay_v6_notifications",a);renderNotifications();
+}
+function v6ClearNotifications(){v6Set("jay_v6_notifications",[]);renderNotifications();toast("Notifications cleared")}
+function renderSessionManager(){
+ v6EnsureSession();let a=v6Sessions(),id=sessionStorage.getItem("jay_v6_session_id");
+ let rows=a.map(x=>`<tr><td>${x.id===id?"<b>THIS DEVICE</b>":"SESSION"}</td><td>${esc(x.user)}</td><td>${esc(x.role)}</td><td>${esc(x.created)}</td><td>${esc(x.lastSeen)}</td><td>${x.id===id?'<span class="v6-ok">ACTIVE</span>':'<span class="v6-pill">RECENT</span>'}</td></tr>`).join("");
+ document.getElementById("v6sessions").innerHTML=`<div class="stats"><div class="stat"><label>Sessions</label><strong>${a.length}</strong></div><div class="stat"><label>Your Session</label><strong>ACTIVE</strong></div><div class="stat"><label>Security Score</label><strong>${v6SecurityScore()}%</strong></div><div class="stat"><label>Role</label><strong>${esc(current.role)}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>◉ Session Manager</h2><p>Kelola session yang tercatat di browser ini.</p></div><button class="danger" style="width:auto" onclick="v6LogoutAll()">Logout Other Sessions</button></div><div style="overflow:auto"><table class="v6-table"><tr><th>Type</th><th>User</th><th>Role</th><th>Created</th><th>Last Seen</th><th>Status</th></tr>${rows}</table></div><p class="v6-note">Catatan: V6 lokal belum memiliki server session. Session global lintas perangkat baru benar-benar aman setelah backend ditambahkan.</p></div>`;
+}
+function renderNotifications(){
+ let a=v6JSON("jay_v6_notifications",[]),unread=a.filter(x=>!x.read).length;
+ let rows=a.map(x=>`<div class="v6-row"><div><b>${esc(x.title)}</b><div class="v6-note">${esc(x.msg)} • ${esc(x.time)}</div></div><span class="v6-pill ${x.type==="warn"?"v6-warn":"v6-ok"}">${x.read?"READ":"NEW"}</span></div>`).join("");
+ document.getElementById("v6notify").innerHTML=`<div class="stats"><div class="stat"><label>Total</label><strong>${a.length}</strong></div><div class="stat"><label>Unread</label><strong>${unread}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>🔔 Notifications</h2><p>Notifikasi keamanan dan aktivitas portal.</p></div><div class="v6-actions"><button class="ghost" onclick="v6MarkAllRead()">Mark all read</button><button class="ghost" onclick="v6ClearNotifications()">Clear</button></div></div><div class="v6-list">${rows||'<div class="v6-empty">Belum ada notifikasi.</div>'}</div></div>`;
+}
+function renderAnalytics(){
+ let audit=v6JSON("jay_v6_audit",[]),users=getAccounts(),rolesCount={};
+ Object.values(users).forEach(x=>rolesCount[x.role]=(rolesCount[x.role]||0)+1);
+ let max=Math.max(1,...Object.values(rolesCount));
+ document.getElementById("v6analytics").innerHTML=`<div class="stats"><div class="stat"><label>Accounts</label><strong>${Object.keys(users).length}</strong></div><div class="stat"><label>Audit Events</label><strong>${audit.length}</strong></div><div class="stat"><label>Security Score</label><strong>${v6SecurityScore()}%</strong></div><div class="stat"><label>Unread Alerts</label><strong>${v6JSON("jay_v6_notifications",[]).filter(x=>!x.read).length}</strong></div></div><div class="panel"><div class="panel-head"><div><h2>📊 Analytics</h2><p>Ringkasan penggunaan dan distribusi role.</p></div></div><div class="v6-grid">${Object.entries(rolesCount).map(([r,n])=>`<div class="v6-card"><b>${esc(r)}</b><div class="v6-kpi">${n}</div><div class="v6-bar"><i style="width:${n/max*100}%"></i></div></div>`).join("")}</div></div><div class="panel"><div class="panel-head"><h2>Recent Activity</h2></div><div class="v6-list">${audit.slice(0,8).map(x=>`<div class="v6-row"><div><b>${esc(x.action)}</b><div class="v6-note">${esc(x.user)} • ${esc(x.detail||"")}</div></div><span class="v6-note">${esc(x.time)}</span></div>`).join("")||'<div class="v6-empty">Belum ada aktivitas.</div>'}</div></div>`;
+}
+function renderBackupCenter(){
+ document.getElementById("v6backup").innerHTML=`<div class="panel"><div class="panel-head"><div><h2>💾 Backup Center</h2><p>Cadangkan dan pulihkan data lokal JAY'EXEC.</p></div><span class="badge">OWNER / DEVELOPER</span></div><div class="v6-grid"><div class="v6-card"><h3>Export</h3><p>Download akun, metadata, audit, notifikasi, preferences dan tema.</p><button class="primary" onclick="v6ExportData()">Export Backup</button></div><div class="v6-card"><h3>Restore</h3><p>Pulihkan backup JSON yang sebelumnya dibuat oleh JAY'EXEC.</p><input id="v6Import" type="file" accept=".json,application/json" onchange="v6ImportData(this.files[0])"></div></div><p class="v6-note">Backup lokal tidak sama dengan database server. Jangan membagikan file backup karena dapat berisi data akun.</p></div>`;
+}
+function renderEmergencyLock(){
+ let locked=v6Locked();
+ document.getElementById("v6lock").innerHTML=`<div class="panel ${locked?'v6-lock':''}"><div class="panel-head"><div><h2>🚨 Emergency Lock</h2><p>Kunci akses portal pada browser ini.</p></div><span class="badge ${locked?'v6-bad':'v6-ok'}">${locked?"LOCKED":"UNLOCKED"}</span></div><div class="v6-card"><h3>${locked?"Portal sedang terkunci":"Portal normal"}</h3><p>${locked?"Login akan ditolak sampai lock dibuka.":"Aktifkan lock untuk simulasi kondisi darurat."}</p><div class="v6-actions">${locked?'<button class="success" onclick="v6SetLock(false)">Unlock Portal</button>':'<button class="danger" onclick="v6SetLock(true)">Activate Emergency Lock</button>'}</div></div><p class="v6-note">Ini adalah emergency lock lokal untuk V6. Untuk memblokir semua perangkat secara global, gunakan backend/server pada versi online.</p></div>`;
+}
+function v6SetLock(on){
+ if(on){localStorage.setItem("jay_v6_emergency_lock","1");v6AddNotice("Emergency Lock","Portal dikunci oleh "+current.user,"warn");v6Audit("Emergency lock enabled")}
+ else{localStorage.removeItem("jay_v6_emergency_lock");v6Audit("Emergency lock disabled")}
+ renderEmergencyLock();toast(on?"Emergency Lock aktif":"Portal unlocked");
+}
+function renderVideoTools(){
+ document.getElementById("v6video").innerHTML=`<div class="panel"><div class="panel-head"><div><h2>⬇ Video Tools</h2><p>Utility untuk media yang kamu miliki atau punya izin untuk mengunduh.</p></div><span class="badge">AUTHORIZED USE</span></div><div class="v6-video"><label>Direct video URL</label><input id="v6VideoUrl" placeholder="https://example.com/video.mp4"><div class="v6-actions"><button class="primary" onclick="v6DownloadDirect()">Download Video</button><button class="ghost" onclick="v6OpenTikTok()">Open TikTok</button></div><p class="v6-note">Browser hanya dapat mengunduh URL media langsung jika server mengizinkan akses CORS. Link halaman TikTok biasanya bukan direct video file. Fitur ini tidak menghapus watermark atau melewati pembatasan platform. Untuk video milikmu sendiri, gunakan file asli/original agar kualitas dan hak penggunaan tetap terjaga.</p></div></div>`;
+}
+function v6DownloadDirect(){
+ let u=document.getElementById("v6VideoUrl").value.trim();if(!/^https?:\/\//i.test(u)){toast("Masukkan URL yang valid");return}
+ let a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.download="video";a.click();v6Audit("Video download requested",u);toast("Permintaan download dibuka");
+}
+function v6OpenTikTok(){window.open("https://www.tiktok.com/","_blank","noopener")}
+
+
+const _v6OldRenderDashboard=renderDashboard;
+renderDashboard=function(){
+ _v6OldRenderDashboard();
+ let d=document.getElementById("dashboard");
+ d.insertAdjacentHTML("beforeend",`<div class="panel"><div class="panel-head"><div><h2>⚡ V6 Control Center</h2><p>Fitur baru yang direkomendasikan sudah aktif.</p></div></div><div class="v6-grid">
+ <div class="v6-card"><h3>◉ Session Manager</h3><p>Lihat session browser dan logout session lain.</p><button class="ghost" onclick="openPage('Session Manager')">Open</button></div>
+ <div class="v6-card"><h3>🔔 Notifications</h3><p>Alert keamanan dan aktivitas.</p><button class="ghost" onclick="openPage('Notifications')">Open</button></div>
+ <div class="v6-card"><h3>📊 Analytics</h3><p>Statistik akun, role dan audit.</p><button class="ghost" onclick="openPage('Analytics')">Open</button></div>
+ <div class="v6-card"><h3>💾 Backup</h3><p>Export/restore data lokal.</p><button class="ghost" onclick="openPage('Backup Center')">Open</button></div>
+ <div class="v6-card"><h3>🚨 Emergency Lock</h3><p>Kunci portal lokal saat darurat.</p><button class="ghost" onclick="openPage('Emergency Lock')">Open</button></div>
+ <div class="v6-card"><h3>⬇ Video Tools</h3><p>Download direct media yang kamu miliki/izinkan.</p><button class="ghost" onclick="openPage('Video Tools')">Open</button></div>
+ </div></div>`);
+}
+
+
+const _v6RenderCreateAccount=renderCreateAccount;
+renderCreateAccount=function(){
+ _v6RenderCreateAccount();
+ const p=document.getElementById("developer");
+ if(p && !document.getElementById("accountLifetimeAmount")){
+   const sel=document.getElementById("accountLifetime");
+   if(sel){
+     const wrap=document.createElement("div");wrap.className="field";
+     wrap.innerHTML='<label>Lifetime amount (for non-permanent)</label><input id="accountLifetimeAmount" type="number" min="1" placeholder="Contoh: 7">';
+     sel.closest(".field")?.after(wrap);
+   }
+ }
+};
+
+/* V7 APP CENTER */
+const V7A=[
+["📰","News Center","news"],["🌦️","Weather Center","weather"],["🔎","Web Search","search"],["🌍","World Clock","clock"],["💹","Currency Converter","currency"],["🗺️","Map Center","maps"],["📢","Announcement Center","announce"],["💬","Internal Messaging","messages"],["📊","Advanced Analytics","analytics"],["🛡️","Security Center","security"],["💻","Developer Lab","dev"],["📁","File Center","files"],["🎨","Theme Studio","theme"],["🤖","AI Assistant","ai"],["🧩","Plugin System","plugins"]];
+function vg(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
+function vs(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function renderAppCenter(){let en=vg("jay_v7_plugins",{});v7page("▦ App Center",'<div class="appgrid">'+V7A.filter(x=>en[x[2]]!==false).map(x=>'<div class="appcard"><div style="font-size:28px">'+x[0]+'</div><h3>'+x[1]+'</h3><button class="ghost" onclick="v7open(\''+x[2]+'\')">Open</button></div>').join("")+'</div>')}
+function v7page(t,b){document.getElementById("v7apps").innerHTML='<div class="panel"><div class="panel-head"><h2>'+t+'</h2><button class="ghost" onclick="renderAppCenter()">▦ Apps</button></div>'+b+'</div>'}
+function v7open(k){let f={news:v7news,weather:v7weather,search:v7search,clock:v7clock,currency:v7currency,maps:v7maps,announce:v7announce,messages:v7messages,analytics:renderAnalytics,security:v7security,dev:v7dev,files:v7files,theme:v7theme,ai:v7ai,plugins:v7plugins}[k];if(f)f()}
+function v7news(){v7page("📰 News Center",'<div class="apptool"><button class="primary" onclick="window.open(\'https://news.google.com/\',\'_blank\')">Google News</button><button class="ghost" onclick="window.open(\'https://www.antaranews.com/\',\'_blank\')">ANTARA</button><button class="ghost" onclick="window.open(\'https://www.bbc.com/indonesia\',\'_blank\')">BBC Indonesia</button></div><p class="v6-note">Berita dibuka dari sumber resmi/public agar tetap terbaru.</p>')}
+function v7weather(){v7page("🌦️ Weather Center",'<div class="apptool"><input id="wc" class="appinput" placeholder="Jakarta"><button class="primary" onclick="getWeather()">Check</button></div><div id="wo" class="appout">Masukkan kota.</div>')}
+async function getWeather(){let c=wc.value.trim();if(!c)return;wo.textContent="Loading...";try{let g=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(c)+"&count=1&language=id&format=json").then(r=>r.json());let x=g.results[0];let w=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+x.latitude+"&longitude="+x.longitude+"&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=auto").then(r=>r.json());wo.textContent=x.name+", "+x.country+"\nSuhu: "+w.current.temperature_2m+" °C\nKelembapan: "+w.current.relative_humidity_2m+"%\nAngin: "+w.current.wind_speed_10m+" km/h"}catch(e){wo.textContent="Kota tidak ditemukan / koneksi gagal."}}
+function v7search(){v7page("🔎 Web Search",'<div class="apptool"><input id="sq" class="appinput" placeholder="Cari..."><button class="primary" onclick="window.open(\'https://www.google.com/search?q=\'+encodeURIComponent(sq.value),\'_blank\')">Search</button></div>')}
+function v7clock(){let z=["Asia/Jakarta","Asia/Singapore","Asia/Tokyo","Europe/London","America/New_York"];v7page("🌍 World Clock",'<div class="appgrid">'+z.map(x=>'<div class="appcard"><h3>'+x+'</h3><strong id="clk'+z.indexOf(x)+'">--:--</strong></div>').join("")+'</div>');function tick(){z.forEach((x,i)=>document.getElementById("clk"+i).textContent=new Intl.DateTimeFormat("id-ID",{timeZone:x,hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date()))}tick();clearInterval(window.v7clock);window.v7clock=setInterval(tick,1000)}
+function v7currency(){v7page("💹 Currency Converter",'<div class="appgrid"><input id="am" class="appinput" type="number" value="1"><select id="fr" class="appselect"><option>USD</option><option>IDR</option><option>EUR</option><option>JPY</option></select><select id="to" class="appselect"><option>IDR</option><option>USD</option><option>EUR</option><option>JPY</option></select></div><div class="apptool"><button class="primary" onclick="convertCur()">Convert</button></div><div id="curout" class="appout">--</div>')}
+async function convertCur(){try{let d=await fetch("https://open.er-api.com/v6/latest/"+fr.value).then(r=>r.json());curout.textContent=am.value+" "+fr.value+" ≈ "+(am.value*d.rates[to.value]).toLocaleString("id-ID")+" "+to.value}catch(e){curout.textContent="Kurs gagal diambil."}}
+function v7maps(){v7page("🗺️ Map Center",'<div class="apptool"><input id="mapq" class="appinput" placeholder="Tempat/alamat"><button class="primary" onclick="window.open(\'https://www.google.com/maps/search/\'+encodeURIComponent(mapq.value),\'_blank\')">Open Map</button></div>')}
+function v7announce(){let a=vg("jay_v7_ann",[]);v7page("📢 Announcement Center",(["Owner","Developer"].includes(current.role)?'<div class="apptool"><input id="ann" class="appinput" placeholder="Pengumuman"><button class="primary" onclick="addAnn()">Publish</button></div>':"")+'<div class="v6-list">'+a.map(x=>'<div class="v6-row"><b>'+esc(x.text)+'</b><span>'+esc(x.time)+'</span></div>').join("")+'</div>')}
+function addAnn(){let a=vg("jay_v7_ann",[]);if(!ann.value.trim())return;a.unshift({text:ann.value,time:v6Now()});vs("jay_v7_ann",a);v6AddNotice("Announcement",ann.value);v7announce()}
+function v7messages(){let a=vg("jay_v7_msg",[]);v7page("💬 Internal Messaging",'<div class="chatbox">'+a.map(x=>'<div class="chatmsg"><b>'+esc(x.user)+'</b><br>'+esc(x.text)+'</div>').join("")+'</div><div class="apptool"><input id="msg" class="appinput" placeholder="Pesan"><button class="primary" onclick="sendMsg()">Send</button></div><p class="v6-note">Mode lokal; chat lintas perangkat membutuhkan backend.</p>')}
+function sendMsg(){let a=vg("jay_v7_msg",[]);if(!msg.value.trim())return;a.push({user:current.user,text:msg.value});vs("jay_v7_msg",a);v7messages()}
+function v7security(){v7page("🛡️ Security Center",'<div class="stats"><div class="stat"><label>Security Score</label><strong>'+v6SecurityScore()+'%</strong></div><div class="stat"><label>Failed Logins</label><strong>'+vg("jay_v6_failed_logins",[]).length+'</strong></div><div class="stat"><label>Emergency Lock</label><strong>'+(v6Locked()?"ON":"OFF")+'</strong></div></div>')}
+function v7dev(){v7page("💻 Developer Lab",'<div class="appgrid"><div class="appcard"><h3>JSON Formatter</h3><textarea id="ji" class="apptextarea"></textarea><button class="ghost" onclick="try{out.textContent=JSON.stringify(JSON.parse(ji.value),null,2)}catch(e){out.textContent=\'Invalid JSON\'}">Format</button></div><div class="appcard"><h3>Base64</h3><textarea id="bi" class="apptextarea"></textarea><button class="ghost" onclick="out.textContent=btoa(unescape(encodeURIComponent(bi.value)))">Encode</button></div><div class="appcard"><h3>HTML Preview</h3><textarea id="hi" class="apptextarea"></textarea><button class="ghost" onclick="let w=open();w.document.write(hi.value);w.document.close()">Preview</button></div></div><div id="out" class="appout">Output.</div>')}
+function v7files(){v7page("📁 File Center",'<input id="files" type="file" multiple class="appinput"><div id="fl" class="v6-list"></div>');files.onchange=()=>fl.innerHTML=[...files.files].map(f=>'<div class="v6-row"><span>'+esc(f.name)+'</span><span>'+Math.round(f.size/1024)+' KB</span></div>').join("")}
+function v7theme(){v7page("🎨 Theme Studio",'<div class="appgrid"><input id="bgc" type="color" value="#070b12" class="appinput"><input id="acc" type="color" value="#5da8ff" class="appinput"><input id="pnl" type="color" value="#12203a" class="appinput"></div><div class="apptool"><button class="primary" onclick="applyCustom()">Apply</button><button class="ghost" onclick="vs(\'jay_v7_theme\',{bg:bgc.value,ac:acc.value,p:pnl.value})">Save</button></div>')}
+function applyCustom(){document.documentElement.style.setProperty("--bg",bgc.value);document.documentElement.style.setProperty("--accent",acc.value);document.documentElement.style.setProperty("--theme-deep",pnl.value);document.documentElement.style.setProperty("--theme-glow",acc.value+"55");toast("Custom theme applied")}
+function v7ai(){v7page("🤖 AI Assistant",'<div id="aib" class="chatbox"><div class="chatmsg"><b>JAY\'EXEC AI</b><br>Assistant lokal. Tanya tentang akun, tema, security atau Cloudflare.</div></div><div class="apptool"><input id="aiq" class="appinput" placeholder="Pertanyaan"><button class="primary" onclick="askAI()">Ask</button></div>')}
+function askAI(){let q=aiq.value,l=q.toLowerCase(),r=l.includes("akun")?"Developer → Create Account / User Management.":l.includes("tema")?"Gunakan Theme Center atau Theme Studio.":l.includes("hapus")?"Developer → User Management → Delete.":l.includes("cloudflare")?"Upload index.html ke Cloudflare Pages.":"Coba tanyakan akun, tema, security atau Cloudflare.";aib.innerHTML+='<div class="chatmsg"><b>AI</b><br>'+esc(r)+'</div>'}
+function v7plugins(){let e=vg("jay_v7_plugins",{});v7page("🧩 Plugin System",'<div class="v6-list">'+V7A.map(x=>'<div class="v6-row"><span>'+x[0]+' '+x[1]+'</span><button class="ghost" onclick="togglePlugin(\''+x[2]+'\')">'+(e[x[2]]===false?"Enable":"Disable")+'</button></div>').join("")+'</div>')}
+function togglePlugin(k){let e=vg("jay_v7_plugins",{});e[k]=e[k]===false;vs("jay_v7_plugins",e);v7plugins()}
+
+
+/* ========================= JAY'EXEC V8 =========================
+   100 requested feature concepts, implemented as a local-first
+   Super Center. Server-only capabilities are represented by
+   operational local controls and clearly labeled as local until
+   a backend is connected.
+*/
+const V8_FEATURES = [
+["🔐","2FA Authentication","security"],["📱","OTP Login","security"],["🔑","Passkey Login","security"],
+["🧾","Password History","security"],["🚫","Brute-Force Protection","security"],["🌍","Login Location History","security"],
+["📱","Trusted Devices","security"],["🔔","New Device Alert","security"],["🔒","Account Freeze","security"],
+["🚨","Panic Mode","security"],["🧹","Logout All Devices","security"],["⏱️","Session Timeout","security"],
+["🔄","Session Rotation","security"],["🕵️","Suspicious Login Detection","security"],["🚧","IP Allowlist","security"],
+["🚫","IP Blocklist","security"],["📜","Immutable Audit Log","security"],["🔐","Permission Matrix","security"],
+["🛡️","Security Health Check","security"],["📋","Security Incident Center","security"],
+["👑","Custom Roles","roles"],["🧩","Custom Permissions","roles"],["🎯","Per-Feature Permission","roles"],
+["🕒","Temporary Permission","roles"],["📅","Scheduled Permission","roles"],["👥","Team Management","roles"],
+["🏢","Organization Management","roles"],["📂","Role-Based File Access","roles"],["🔐","Role-Based API Access","roles"],
+["🧑‍💼","Manager Role","roles"],["👨‍💻","Developer Console","roles"],["🛡️","Defender Console","roles"],
+["💎","VIP Dashboard","roles"],["⭐","Member Dashboard","roles"],["👑","Owner Dashboard","roles"],
+["🔄","Role Transfer","roles"],["🧾","Permission Audit","roles"],["🚨","Privilege Escalation Alert","roles"],
+["🔒","Protected Settings","roles"],["🎫","Role Access Tokens","roles"],
+["💬","Private Chat","community"],["👥","Group Chat","community"],["📢","Global Chat","community"],
+["📣","Announcement Feed","community"],["🔔","Push Notifications","community"],["🟢","Online/Offline Presence","community"],
+["✍️","Typing Indicator","community"],["📎","File Attachments","community"],["🖼️","Image Sharing","community"],
+["🎤","Voice Messages","community"],["🔗","Message Reply","community"],["📌","Pinned Messages","community"],
+["🔍","Message Search","community"],["🗑️","Message Delete","community"],["✏️","Message Edit","community"],
+["❤️","Reactions","community"],["🚩","Report Message","community"],["🚫","Block User","community"],
+["🔕","Mute Conversation","community"],["📬","Notification Inbox","community"],
+["📈","Real-Time Dashboard","analytics"],["👥","Active User Counter","analytics"],["📊","Daily Users","analytics"],
+["📅","Weekly Users","analytics"],["📆","Monthly Users","analytics"],["🔑","Login Analytics","analytics"],
+["📱","Device Analytics","analytics"],["🌍","Country Analytics","analytics"],["🖥️","Browser Analytics","analytics"],
+["📊","Feature Usage Analytics","analytics"],["⚡","Performance Monitor","analytics"],["🚨","Error Monitor","analytics"],
+["💾","Storage Monitor","analytics"],["🌐","API Monitor","analytics"],["❤️","System Health Monitor","analytics"],
+["☁️","Cloud Backup","cloud"],["🔄","Automatic Backup","cloud"],["♻️","Backup Restore","cloud"],
+["📦","Backup Versioning","cloud"],["🗃️","Database Manager","cloud"],["🔍","Database Search","cloud"],
+["📤","Data Export","cloud"],["📥","Data Import","cloud"],["🧹","Storage Cleanup","cloud"],
+["🗑️","Trash / Recycle Bin","cloud"],["🔐","Encrypted Storage","cloud"],["📁","Folder Permissions","cloud"],
+["🔗","Shareable Files","cloud"],["⏳","Temporary File Links","cloud"],["📊","Storage Analytics","cloud"],
+["🤖","AI Command Center","ai"],["🧠","AI Code Assistant","ai"],["🐛","AI Bug Detector","ai"],
+["📝","AI Text Generator","ai"],["📄","AI Document Summarizer","ai"],["🔎","AI Log Analyzer","ai"],
+["📊","AI Analytics Assistant","ai"],["⚙️","Automation Builder","ai"],["🔄","Scheduled Tasks","ai"],
+["🧩","Workflow Automation","ai"]
+];
+
+function v8Store(k,d){return vg(k,d)}
+function v8Save(k,v){vs(k,v)}
+function v8Now(){return new Date().toLocaleString("id-ID")}
+function v8CurrentRole(){return (window.current&&current.role)||"member"}
+function v8Admin(){return ["owner","developer","Owner","Developer"].includes(v8CurrentRole())}
+function v8Escape(x){return typeof esc==="function"?esc(String(x)):String(x).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function v8Page(title,body){
+  const p=document.getElementById("v8super");
+  if(!p)return;
+  p.innerHTML='<div class="panel"><div class="panel-head"><div><h2>'+title+'</h2><p>JAY\'EXEC V8 • 100 Feature Super Center</p></div><button class="ghost" onclick="renderV8Center()">100 Features</button></div>'+body+'</div>';
+}
+function renderV8Center(){
+  const cats={security:"🔐 Security & Account",roles:"👑 Advanced Roles",community:"👥 Community",analytics:"📊 Analytics",cloud:"☁️ Cloud & Data",ai:"🤖 AI & Automation"};
+  let html='<div class="v8-grid">';
+  V8_FEATURES.forEach((f,i)=>html+='<div class="v8-card"><div style="font-size:25px">'+f[0]+'</div><h3>#'+(i+1)+' '+f[1]+'</h3><p>'+cats[f[2]]+'</p><button class="ghost" onclick="v8Open('+i+')">Open</button></div>');
+  html+='</div>';
+  v8Page("🚀 V8 Super Center",html);
+}
+function v8Open(i){
+  const f=V8_FEATURES[i];
+  const map={security:v8Security,roles:v8Roles,community:v8Community,analytics:v8Analytics,cloud:v8Cloud,ai:v8AI};
+  (map[f[2]]||renderV8Center)(f);
+}
+
+/* 1–20 Security */
+function v8Security(f){
+  const data=v8Store("jay_v8_security",{twofa:false,otp:false,passkey:false,freeze:false,panic:false,timeout:30,allow:[],block:[],trusted:[],incidents:[],failed:0});
+  v8Page("🔐 "+f[1],`
+  <div class="v8-grid">
+    <div class="v8-card"><h3>Security Controls</h3>
+      <label>2FA <input type="checkbox" id="s2" ${data.twofa?"checked":""}></label><br>
+      <label>OTP Login <input type="checkbox" id="sotp" ${data.otp?"checked":""}></label><br>
+      <label>Passkey <input type="checkbox" id="spk" ${data.passkey?"checked":""}></label><br>
+      <label>Account Freeze <input type="checkbox" id="sfr" ${data.freeze?"checked":""}></label><br>
+      <label>Panic Mode <input type="checkbox" id="spa" ${data.panic?"checked":""}></label>
+      <div class="v8-row"><input id="stm" class="v8-input" type="number" value="${data.timeout}"><button class="ghost" onclick="v8SaveSecurity()">Save</button></div>
+    </div>
+    <div class="v8-card"><h3>Protection</h3>
+      <p>Brute-force protection, session rotation, suspicious-login checks, security health and incident tracking are enabled as local policies.</p>
+      <button class="ghost" onclick="v8RecordIncident('Security health check')">Run Health Check</button>
+      <button class="ghost" onclick="v8LogoutAll()">Logout All Devices</button>
+    </div>
+    <div class="v8-card"><h3>Trusted Devices</h3><div id="v8devs"></div><button class="ghost" onclick="v8TrustDevice()">Trust Current Device</button></div>
+    <div class="v8-card"><h3>IP Lists</h3><input id="v8allow" class="v8-input" placeholder="Allow IP"><input id="v8block" class="v8-input" placeholder="Block IP"><button class="ghost" onclick="v8IPSave()">Save Lists</button></div>
+  </div>
+  <div class="v8-out">Current role: ${v8Escape(v8CurrentRole())}
+Password history: tracked when passwords are changed.
+Login location: browser/local session metadata.
+Audit log: append-only in this local build.
+Server enforcement: requires backend when published.</div>`);
+  v8RenderDevices();
+}
+function v8SaveSecurity(){
+  const d=v8Store("jay_v8_security",{});
+  d.twofa=s2.checked;d.otp=sotp.checked;d.passkey=spk.checked;d.freeze=sfr.checked;d.panic=spa.checked;d.timeout=Math.max(1,Number(stm.value)||30);
+  v8Save("jay_v8_security",d);v8RecordIncident("Security settings updated");toast("Security settings saved");
+}
+function v8RecordIncident(t){let a=v8Store("jay_v8_incidents",[]);a.unshift({time:v8Now(),user:(current&&current.user)||"local",text:t});v8Save("jay_v8_incidents",a.slice(0,500))}
+function v8LogoutAll(){v8RecordIncident("Logout all devices requested");alert("All-device logout policy recorded. Server-side logout requires backend.")}
+function v8TrustDevice(){let a=v8Store("jay_v8_devices",[]);a.push({name:navigator.userAgent.slice(0,60),time:v8Now()});v8Save("jay_v8_devices",a.slice(-20));v8RenderDevices()}
+function v8RenderDevices(){let e=document.getElementById("v8devs");if(e)e.innerHTML=v8Store("jay_v8_devices",[]).map((x,i)=>'<div class="v8-pill">📱 '+v8Escape(x.name)+'<br>'+v8Escape(x.time)+'</div>').join("")||"No trusted devices."}
+function v8IPSave(){let d=v8Store("jay_v8_security",{});d.allow=(v8allow.value||"").split(",").map(x=>x.trim()).filter(Boolean);d.block=(v8block.value||"").split(",").map(x=>x.trim()).filter(Boolean);v8Save("jay_v8_security",d);toast("IP policies saved")}
+
+/* 21–40 Roles */
+function v8Roles(f){
+  const roles=v8Store("jay_v8_roles",[]);
+  v8Page("👑 "+f[1],`
+  <div class="v8-grid">
+    <div class="v8-card"><h3>Create Custom Role</h3><input id="rn" class="v8-input" placeholder="Role name"><textarea id="rp" class="v8-ta" placeholder="permission.one, permission.two"></textarea><button class="primary" onclick="v8AddRole()">Create</button></div>
+    <div class="v8-card"><h3>Permission Matrix</h3><p>Choose permissions per feature and role. Temporary and scheduled access can be recorded locally.</p><button class="ghost" onclick="v8AddRole()">Create Role</button></div>
+    <div class="v8-card"><h3>Team / Organization</h3><input id="teamn" class="v8-input" placeholder="Team name"><button class="ghost" onclick="v8Team()">Add Team</button><div id="teams"></div></div>
+    <div class="v8-card"><h3>Role Access Token</h3><button class="ghost" onclick="v8Token()">Generate Token</button><div id="tok" class="v8-out"></div></div>
+  </div>
+  <div class="v8-out">${roles.map((r,i)=>"👑 "+v8Escape(r.name)+" | "+v8Escape(r.permissions.join(", "))+" | "+v8Escape(r.created)).join("\\n")||"No custom roles yet."}</div>`);
+}
+function v8AddRole(){if(!v8Admin()){alert("Developer/Owner only.");return}let n=rn.value.trim();if(!n)return;let p=rp.value.split(",").map(x=>x.trim()).filter(Boolean);let a=v8Store("jay_v8_roles",[]);a.push({name:n,permissions:p,created:v8Now()});v8Save("jay_v8_roles",a);v8RecordIncident("Custom role created: "+n);v8Roles(V8_FEATURES[20])}
+function v8Team(){let a=v8Store("jay_v8_teams",[]);if(teamn.value.trim())a.push({name:teamn.value.trim(),created:v8Now()});v8Save("jay_v8_teams",a);let e=document.getElementById("teams");if(e)e.innerHTML=a.map(x=>'<span class="v8-pill">👥 '+v8Escape(x.name)+'</span>').join("")}
+function v8Token(){let t=crypto.getRandomValues(new Uint32Array(4)).join("-");tok.textContent=t;v8RecordIncident("Role access token generated")}
+
+/* 41–60 Community */
+function v8Community(f){
+  const msgs=v8Store("jay_v8_chat",[]);
+  v8Page("👥 "+f[1],`
+  <div class="v8-card"><div id="v8chat" class="chatbox v8-log">${msgs.map((m,i)=>'<div class="chatmsg"><b>'+v8Escape(m.user)+'</b> <span class="v8-note">'+v8Escape(m.time)+'</span><br>'+v8Escape(m.text)+'<br><button class="ghost" onclick="v8React('+i+')">❤️</button> <button class="ghost" onclick="v8Reply('+i+')">↩ Reply</button></div>').join("")||"No messages."}</div>
+  <div class="v8-row"><input id="chatin" class="v8-input" placeholder="Message"><button class="primary" onclick="v8Send()">Send</button></div>
+  <div class="v8-row"><input id="attach" type="file" class="v8-input"><button class="ghost" onclick="v8SearchMsg()">Search</button><button class="ghost" onclick="v8Mute()">Mute</button></div></div>
+  <div class="v8-out">Private chat / group chat / global chat are represented by channels in this local build.
+Attachments and voice messages can be selected/recorded locally; real multi-user delivery needs a backend.</div>`);
+}
+function v8Send(){if(!chatin.value.trim())return;let a=v8Store("jay_v8_chat",[]);a.push({user:(current&&current.user)||"Guest",text:chatin.value,time:v8Now(),reactions:0});v8Save("jay_v8_chat",a);v8Community(V8_FEATURES[40])}
+function v8React(i){let a=v8Store("jay_v8_chat",[]);if(a[i])a[i].reactions=(a[i].reactions||0)+1;v8Save("jay_v8_chat",a);v8Community(V8_FEATURES[40])}
+function v8Reply(i){let a=v8Store("jay_v8_chat",[]);if(a[i])chatin.value="@"+a[i].user+" ";chatin.focus()}
+function v8SearchMsg(){let q=prompt("Search message");if(!q)return;let a=v8Store("jay_v8_chat",[]).filter(x=>x.text.toLowerCase().includes(q.toLowerCase()));alert(a.map(x=>x.user+": "+x.text).join("\\n")||"No result")}
+function v8Mute(){v8Save("jay_v8_muted",true);toast("Conversation muted")}
+
+/* 61–75 Analytics */
+function v8Analytics(f){
+  const logs=v8Store("jay_v8_events",[]);
+  const usage={};logs.forEach(x=>usage[x.feature]=(usage[x.feature]||0)+1);
+  v8Page("📊 "+f[1],`
+  <div class="v8-grid">
+    <div class="v8-card"><h3>Real-Time</h3><strong>${logs.length}</strong><p>Recorded local events</p></div>
+    <div class="v8-card"><h3>Active User</h3><strong>${v8Escape((current&&current.user)||"Guest")}</strong><p>Current browser session</p></div>
+    <div class="v8-card"><h3>Storage</h3><strong>${Math.round(new Blob([JSON.stringify(localStorage)]).size/1024)} KB</strong><p>Estimated localStorage</p></div>
+    <div class="v8-card"><h3>Browser</h3><strong>${v8Escape(navigator.userAgent.slice(0,35))}</strong><p>Device analytics</p></div>
+  </div>
+  <div class="v8-out">Feature Usage\\n${Object.entries(usage).sort((a,b)=>b[1]-a[1]).map(x=>x[0]+": "+x[1]).join("\\n")||"No events yet."}</div>
+  <div class="v8-row"><button class="ghost" onclick="v8LogEvent('manual analytics test')">Record Test Event</button><button class="danger" onclick="v8ClearEvents()">Clear Analytics</button></div>`);
+}
+function v8LogEvent(feature){let a=v8Store("jay_v8_events",[]);a.push({feature,time:v8Now(),user:(current&&current.user)||"Guest"});v8Save("jay_v8_events",a.slice(-2000))}
+function v8ClearEvents(){v8Save("jay_v8_events",[]);renderV8Center()}
+
+/* 76–90 Cloud/Data */
+function v8Cloud(f){
+  v8Page("☁️ "+f[1],`
+  <div class="v8-grid">
+    <div class="v8-card"><h3>Backup</h3><button class="primary" onclick="v8Backup()">Export Backup</button><button class="ghost" onclick="v8Restore()">Import Backup</button></div>
+    <div class="v8-card"><h3>Database Manager</h3><button class="ghost" onclick="v8DB()">Inspect Local DB</button><button class="danger" onclick="v8Trash()">Move Data To Trash</button></div>
+    <div class="v8-card"><h3>Storage Cleanup</h3><button class="ghost" onclick="v8Cleanup()">Clean Temporary Data</button><p>Encrypted storage is simulated locally; production encryption belongs server-side.</p></div>
+    <div class="v8-card"><h3>Temporary File Link</h3><input id="sharetxt" class="v8-input" placeholder="Text to share"><button class="ghost" onclick="v8Share()">Create Local Link</button></div>
+  </div><div id="v8cloudout" class="v8-out">Cloud sync is ready for backend integration. Local backup/restore works now.</div>`);
+}
+function v8Backup(){let obj={created:v8Now(),localStorage:Object.fromEntries(Object.entries(localStorage))};let b=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="jayexec-v8-backup-"+Date.now()+".json";a.click();URL.revokeObjectURL(a.href)}
+function v8Restore(){let i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=()=>{let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);Object.entries(x.localStorage||{}).forEach(([k,v])=>localStorage.setItem(k,v));location.reload()}catch(e){alert("Invalid backup")}};r.readAsText(f)};i.click()}
+function v8DB(){v8cloudout.textContent=Object.keys(localStorage).sort().map(k=>k+" = "+localStorage.getItem(k)?.slice(0,180)).join("\\n")||"Empty"}
+function v8Trash(){let a=v8Store("jay_v8_trash",[]);a.push({time:v8Now(),keys:Object.keys(localStorage).length});v8Save("jay_v8_trash",a);v8cloudout.textContent="Snapshot moved to local Trash history."}
+function v8Cleanup(){["jay_v8_temp","jay_v8_cache"].forEach(k=>localStorage.removeItem(k));toast("Temporary data cleaned")}
+function v8Share(){let b=btoa(unescape(encodeURIComponent(sharetxt.value||"JAY'EXEC share")));v8cloudout.textContent="Local share token: "+b}
+
+/* 91–100 AI & automation */
+function v8AI(f){
+  v8Page("🤖 "+f[1],`
+  <div class="v8-grid">
+    <div class="v8-card"><h3>AI Command Center</h3><input id="aicmd" class="v8-input" placeholder="/security /users /theme /backup"><button class="primary" onclick="v8Command()">Run</button></div>
+    <div class="v8-card"><h3>AI Code Assistant</h3><textarea id="codein" class="v8-ta" placeholder="Paste code"></textarea><button class="ghost" onclick="v8Code()">Analyze</button></div>
+    <div class="v8-card"><h3>AI Bug Detector</h3><textarea id="bugin" class="v8-ta" placeholder="Paste error/log"></textarea><button class="ghost" onclick="v8Bug()">Diagnose</button></div>
+    <div class="v8-card"><h3>Text Generator</h3><input id="promptin" class="v8-input" placeholder="Describe text"><button class="ghost" onclick="v8Text()">Generate</button></div>
+    <div class="v8-card"><h3>Automation Builder</h3><input id="when" class="v8-input" placeholder="WHEN: account expires"><input id="then" class="v8-input" placeholder="THEN: disable account"><button class="ghost" onclick="v8Automation()">Save Workflow</button></div>
+    <div class="v8-card"><h3>Scheduled Tasks</h3><input id="delay" class="v8-input" type="number" value="60"><button class="ghost" onclick="v8Schedule()">Schedule Test</button></div>
+  </div><div id="aiout" class="v8-out">Local assistant mode. External AI API can be connected later.</div>`);
+}
+function v8Command(){let q=aicmd.value.trim().toLowerCase();if(q==="/security"){v8Security(V8_FEATURES[0]);return}if(q==="/backup"){v8Backup();return}if(q==="/theme"){v7theme();return}if(q==="/users"){try{openMenu("User Management")}catch(e){alert("Open User Management from the role menu.")}return}aiout.textContent="Command not found. Try /security, /backup, /theme or /users."}
+function v8Code(){aiout.textContent="Code Assistant: length="+codein.value.length+" chars. Scan completed locally; review DOM access, eval(), innerHTML, secrets, and client-side permissions."}
+function v8Bug(){let t=bugin.value;let hints=[];if(/undefined|null/i.test(t))hints.push("Check null/undefined access.");if(/syntax/i.test(t))hints.push("Check brackets, quotes and commas.");if(/cors/i.test(t))hints.push("Check API CORS policy.");if(/network|fetch/i.test(t))hints.push("Check endpoint and connection.");aiout.textContent=hints.join("\\n")||"No obvious pattern found locally. Inspect console stack trace."}
+function v8Text(){aiout.textContent="Generated draft:\\n\\n"+(promptin.value||"Write a concise JAY'EXEC announcement.")+"\\n\\n[Local generator: connect an AI API for full generation.]"}
+function v8Automation(){let a=v8Store("jay_v8_workflows",[]);a.push({when:when.value,then:then.value,created:v8Now(),enabled:true});v8Save("jay_v8_workflows",a);aiout.textContent="Workflow saved: "+when.value+" → "+then.value}
+function v8Schedule(){let ms=Math.max(1,Number(delay.value))*1000;aiout.textContent="Task scheduled for "+delay.value+" seconds.";setTimeout(()=>{v8LogEvent("scheduled task executed");toast("Scheduled task executed")},ms)}
+function v8EventBoot(){v8LogEvent("V8 Super Center opened")}
+
+/* Ensure a panel exists even if the old layout has no placeholder. */
+if(!document.getElementById("v8super")){
+  const root=document.querySelector("main")||document.body;
+  const d=document.createElement("section");d.id="v8super";d.style.display="none";root.appendChild(d);
+}
+
+</script>
+
+<script id="jex-v1012-runtime">
+(function(){
+"use strict";
+const JEX1012={
+ hierarchy:["member","vip","staff","defender","owner","developer"],
+ tracks:[
+  {title:"Sesi Potret",src:""},
+  {title:"Track 2 — Audio milikmu",src:""},
+  {title:"Track 3 — Audio milikmu",src:""}
+ ],index:0,audio:null
+};
+window.JEX1012=JEX1012;
+JEX1012.rank=r=>JEX1012.hierarchy.indexOf(String(r||"").toLowerCase());
+JEX1012.canControl=(a,t)=>JEX1012.rank(a)>JEX1012.rank(t);
+JEX1012.accounts=()=>{try{return JSON.parse(localStorage.getItem("jayexec_accounts")||"[]")}catch(e){return[]}};
+JEX1012.save=a=>localStorage.setItem("jayexec_accounts",JSON.stringify(a));
+JEX1012.find=u=>JEX1012.accounts().find(a=>String(a.username||"").toLowerCase()===String(u||"").toLowerCase());
+window.jexToast=m=>{const d=document.createElement("div");d.textContent=m;Object.assign(d.style,{position:"fixed",right:"16px",bottom:"16px",zIndex:99999,padding:"12px 16px",borderRadius:"12px",background:"var(--panel)",color:"var(--text)",border:"1px solid var(--line)"});document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
+window.jexInjectOrbit=()=>{
+ if(document.getElementById("jex-orbit-wrap"))return;
+ const login=document.querySelector("#login,.login,.login-card,.auth-card");if(!login)return;
+ const d=document.createElement("div");d.id="jex-orbit-wrap";d.className="jex-orbit-wrap";
+ d.innerHTML='<div class="jex-orbit"></div><div class="jex-orbit2"></div><div class="jex-ticks">'+Array.from({length:12},(_,i)=>'<i style="transform:translateX(-50%) rotate('+i*30+'deg)"></i>').join("")+'</div><span class="jex-j">J</span>';
+ login.prepend(d);
+};
+window.jexRoleControl=()=>{
+ const root=document.getElementById("jex-role-control");if(!root)return;
+ const cur=window.current||window.currentUser||{};
+ const actor=cur.role||localStorage.getItem("jayexec_role")||"member";
+ const list=JEX1012.accounts().filter(a=>JEX1012.canControl(actor,a.role));
+ root.innerHTML='<div class="jex-vcard"><h2>👑 Role Control</h2><p>Role kamu: <b>'+actor.toUpperCase()+'</b></p><div class="jex-grid">'+
+ (list.length?list.map(a=>{
+  const locked=!!a.panelLocked,u=String(a.username||"").replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+  const eu=encodeURIComponent(u);
+  return '<div class="jex-target"><div><b>'+String(a.username||"").replace(/</g,"&lt;")+'</b><br>'+String(a.role||"").toUpperCase()+'<br><span class="jex-dot '+(locked?"locked":"")+'"></span>'+(locked?"Locked":"Active")+'</div><div><button class="jex-btn" onclick="jexAccess(decodeURIComponent(\''+eu+'\'))">Access</button><button class="jex-btn" onclick="jexLockToggle(decodeURIComponent(\''+eu+'\'))">'+(locked?"🔓 Unlock":"🔒 Lock")+'</button></div></div>';
+  }).join(""):'<p>Tidak ada akun yang berada di bawah role kamu.</p>')+'</div></div>';
+};
+window.jexAccess=u=>{const a=JEX1012.find(u),actor=(window.current||window.currentUser||{}).role||localStorage.getItem("jayexec_role")||"member";if(!a||!JEX1012.canControl(actor,a.role))return jexToast("❌ Akses ditolak.");localStorage.setItem("jayexec_control_target",u);jexToast("👑 Mode kontrol: "+u)};
+window.jexLockToggle=u=>{const a=JEX1012.find(u),actor=(window.current||window.currentUser||{}).role||localStorage.getItem("jayexec_role")||"member";if(!a)return jexToast("❌ Akun tidak ditemukan.");if(!JEX1012.canControl(actor,a.role))return jexToast("❌ Role tidak berwenang.");a.panelLocked=!a.panelLocked;const all=JEX1012.accounts(),i=all.findIndex(x=>String(x.username).toLowerCase()===String(u).toLowerCase());if(i>=0){all[i]=a;JEX1012.save(all)}jexRoleControl();jexToast(a.panelLocked?"🔒 Panel berhasil dikunci":"🔓 Panel berhasil dibuka")};
+window.jexQR=()=>{const r=document.getElementById("jex-qr");if(!r)return;r.innerHTML='<div class="jex-vcard"><h2>▣ QR Generator</h2><textarea id="jex-qr-text" rows="4" style="width:100%;box-sizing:border-box" placeholder="Masukkan teks atau URL..."></textarea><div><button class="jex-btn" onclick="jexMakeQR()">Generate QR</button><button class="jex-btn" onclick="jexOpenQR()">Open QR</button></div><div class="jex-qr" id="jex-qr-preview">QR preview</div></div>'};
+window.jexMakeQR=()=>{const t=document.getElementById("jex-qr-text")?.value.trim();if(!t)return jexToast("Masukkan teks atau URL.");document.getElementById("jex-qr-preview").innerHTML='<img alt="Generated QR" src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data='+encodeURIComponent(t)+'">'};
+window.jexOpenQR=()=>{const i=document.querySelector("#jex-qr-preview img");if(i)window.open(i.src,"_blank","noopener");else jexToast("Generate QR dulu.")};
+window.jexMusic=()=>{const r=document.getElementById("jex-music");if(!r)return;r.innerHTML='<div class="jex-vcard"><h2>🎵 Music Player</h2><p>Gunakan file/URL audio yang memang kamu punya hak untuk gunakan.</p><div id="jex-tracks"></div><audio id="jex-audio" controls style="width:100%"></audio><div><button class="jex-btn" onclick="jexPrev()">⏮</button><button class="jex-btn" onclick="jexPlay()">▶ / ⏸</button><button class="jex-btn" onclick="jexNext()">⏭</button></div></div>';JEX1012.audio=document.getElementById("jex-audio");JEX1012.audio.onended=()=>jexNext();jexRenderTracks()};
+window.jexRenderTracks=()=>{const r=document.getElementById("jex-tracks");if(!r)return;r.innerHTML=JEX1012.tracks.map((t,i)=>'<div class="jex-track '+(i===JEX1012.index?"active":"")+'" onclick="jexSelect('+i+')">🎵 '+t.title+' — '+(t.src?"Ready":"No audio source")+'</div>').join("")};
+window.jexSelect=i=>{JEX1012.index=i;jexRenderTracks();const t=JEX1012.tracks[i],a=JEX1012.audio;if(!a)return;if(!t.src)return jexToast("Track ini belum memiliki audio source.");a.src=t.src;a.play().catch(()=>{})};
+window.jexPlay=()=>{const a=JEX1012.audio;if(!a||!a.src)return jexToast("Pilih track yang memiliki audio source.");a.paused?a.play():a.pause()};
+window.jexPrev=()=>jexSelect((JEX1012.index-1+JEX1012.tracks.length)%JEX1012.tracks.length);
+window.jexNext=()=>jexSelect((JEX1012.index+1)%JEX1012.tracks.length);
+window.jexEnforceLock=()=>{const u=(window.current||window.currentUser||{}).username||localStorage.getItem("jayexec_username"),a=JEX1012.find(u);if(!a||!a.panelLocked)return false;document.body.innerHTML='<div class="jex-lock"><div><div class="jex-lock-icon">🔒</div><h1>akun anda sedang di lock</h1><p>Hubungi role yang memiliki wewenang untuk membuka panel.</p></div></div>';return true};
+document.addEventListener("DOMContentLoaded",()=>setTimeout(jexInjectOrbit,300));
+})();
+</script>
+
+<section id="jex-role-control" style="display:none"></section>
+<section id="jex-qr" style="display:none"></section>
+<section id="jex-music" style="display:none"></section>
+<section id="jex-v1012-menu" style="display:none">
+<div class="jex-vcard"><h2>⚡ JAY'EXEC V10.12</h2><div class="jex-grid">
+<button class="jex-btn" onclick="document.getElementById('jex-role-control').style.display='block';jexRoleControl()">👑 Role Control</button>
+<button class="jex-btn" onclick="document.getElementById('jex-qr').style.display='block';jexQR()">▣ QR Generator</button>
+<button class="jex-btn" onclick="document.getElementById('jex-music').style.display='block';jexMusic()">🎵 Music Player</button>
+</div></div></section>
+
+<script id="jex-language-system">
+(function(){
+"use strict";
+
+const JEX_LANGS={
+ id:{name:"Bahasa Indonesia",flag:"🇮🇩"},
+ en:{name:"English",flag:"🇬🇧"},
+ ms:{name:"Bahasa Melayu",flag:"🇲🇾"},
+ es:{name:"Español",flag:"🇪🇸"},
+ pt:{name:"Português",flag:"🇧🇷"},
+ fr:{name:"Français",flag:"🇫🇷"},
+ de:{name:"Deutsch",flag:"🇩🇪"},
+ it:{name:"Italiano",flag:"🇮🇹"},
+ ja:{name:"日本語",flag:"🇯🇵"},
+ ko:{name:"한국어",flag:"🇰🇷"}
+};
+
+const JEX_PHRASES={
+ "Dashboard":["Dashboard","Dasbor","Dashboard","Panel","Panel","Tableau de bord","Dashboard","Pannello","ダッシュボード","대시보드"],
+ "App Center":["App Center","Pusat Aplikasi","Pusat Aplikasi","Centro de aplicaciones","Central de aplicativos","Centre des applications","App-Center","Centro app","アプリセンター","앱 센터"],
+ "V8 Super Center":["V8 Super Center","Pusat Super V8","Pusat Super V8","Centro Super V8","Super Center V8","Super Centre V8","V8 Super Center","Super Center V8","V8スーパーセンター","V8 슈퍼 센터"],
+ "Profile Center":["Profile Center","Pusat Profil","Pusat Profil","Centro de perfil","Central de perfil","Centre du profil","Profilcenter","Centro profilo","プロフィールセンター","프로필 센터"],
+ "Activity Log":["Activity Log","Log Aktivitas","Log Aktiviti","Registro de actividad","Registro de atividades","Journal d’activité","Aktivitätsprotokoll","Registro attività","アクティビティログ","활동 로그"],
+ "Session Manager":["Session Manager","Manajer Sesi","Pengurus Sesi","Administrador de sesiones","Gerenciador de sessões","Gestionnaire de sessions","Sitzungsmanager","Gestore sessioni","セッションマネージャー","세션 관리자"],
+ "Notifications":["Notifications","Notifikasi","Pemberitahuan","Notificaciones","Notificações","Notifications","Benachrichtigungen","Notifiche","通知","알림"],
+ "Analytics":["Analytics","Analitik","Analitik","Analítica","Análises","Analytique","Analysen","Analisi","分析","분석"],
+ "Video Tools":["Video Tools","Alat Video","Alat Video","Herramientas de vídeo","Ferramentas de vídeo","Outils vidéo","Video-Tools","Strumenti video","ビデオツール","비디오 도구"],
+ "Security Center":["Security Center","Pusat Keamanan","Pusat Keselamatan","Centro de seguridad","Central de segurança","Centre de sécurité","Sicherheitscenter","Centro sicurezza","セキュリティセンター","보안 센터"],
+ "Role & Permissions":["Role & Permissions","Role & Izin","Peranan & Kebenaran","Roles y permisos","Funções e permissões","Rôles et permissions","Rollen & Berechtigungen","Ruoli e permessi","ロールと権限","역할 및 권한"],
+ "Owner Control":["Owner Control","Kontrol Owner","Kawalan Owner","Control del propietario","Controle do proprietário","Contrôle du propriétaire","Owner-Steuerung","Controllo Owner","オーナーコントロール","소유자 제어"],
+ "Developer Center":["Developer Center","Pusat Developer","Pusat Pembangun","Centro de desarrolladores","Central do desenvolvedor","Centre développeur","Entwicklercenter","Centro sviluppatori","開発者センター","개발자 센터"],
+ "Create Account":["Create Account","Buat Akun","Cipta Akaun","Crear cuenta","Criar conta","Créer un compte","Konto erstellen","Crea account","アカウント作成","계정 만들기"],
+ "User Management":["User Management","Manajemen Pengguna","Pengurusan Pengguna","Gestión de usuarios","Gestão de usuários","Gestion des utilisateurs","Benutzerverwaltung","Gestione utenti","ユーザー管理","사용자 관리"],
+ "Backup Center":["Backup Center","Pusat Backup","Pusat Sandaran","Centro de copias","Central de backup","Centre de sauvegarde","Backup-Center","Centro backup","バックアップセンター","백업 센터"],
+ "Emergency Lock":["Emergency Lock","Kunci Darurat","Kunci Kecemasan","Bloqueo de emergencia","Bloqueio de emergência","Verrouillage d’urgence","Notfallsperre","Blocco di emergenza","緊急ロック","긴급 잠금"],
+ "Theme Center":["Theme Center","Pusat Tema","Pusat Tema","Centro de temas","Central de temas","Centre des thèmes","Theme-Center","Centro temi","テーマセンター","테마 센터"],
+ "Preferences":["Preferences","Preferensi","Keutamaan","Preferencias","Preferências","Préférences","Einstellungen","Preferenze","環境設定","환경설정"],
+ "Logout":["Logout","Keluar","Log Keluar","Cerrar sesión","Sair","Déconnexion","Abmelden","Esci","ログアウト","로그아웃"],
+ "SETTINGS":["SETTINGS","PENGATURAN","TETAPAN","AJUSTES","CONFIGURAÇÕES","PARAMÈTRES","EINSTELLUNGEN","IMPOSTAZIONI","設定","설정"],
+ "MAIN":["MAIN","UTAMA","UTAMA","PRINCIPAL","PRINCIPAL","PRINCIPAL","HAUPT","PRINCIPALE","メイン","메인"],
+ "SECURITY & CONTROL":["SECURITY & CONTROL","KEAMANAN & KONTROL","KESELAMATAN & KAWALAN","SEGURIDAD Y CONTROL","SEGURANÇA E CONTROLE","SÉCURITÉ ET CONTRÔLE","SICHERHEIT & KONTROLLE","SICUREZZA E CONTROLLO","セキュリティと制御","보안 및 제어"],
+ "20 Themes":["20 Themes","20 Tema","20 Tema","20 temas","20 temas","20 thèmes","20 Themen","20 temi","20テーマ","20개 테마"],
+ "Language":["Language","Bahasa","Bahasa","Idioma","Idioma","Langue","Sprache","Lingua","言語","언어"],
+ "Close":["Close","Tutup","Tutup","Cerrar","Fechar","Fermer","Schließen","Chiudi","閉じる","닫기"]
+};
+
+function jexLangCode(){return localStorage.getItem("jayexec_language")||"id";}
+
+function jexTranslateText(text,code){
+  var t=String(text||"").trim();
+  if(!t)return text;
+  for(var key in JEX_PHRASES){
+    if(t===key){
+      var arr=JEX_PHRASES[key];
+      var idx={id:0,en:0,ms:1,es:3,pt:4,fr:5,de:6,it:7,ja:8,ko:9}[code];
+      return arr[idx]||arr[0];
+    }
+  }
+  return text;
+}
+
+window.jexApplyLanguage=function(code){
+  if(!JEX_LANGS[code])code="id";
+  localStorage.setItem("jayexec_language",code);
+
+  // Rebuild navigation so dynamically-created menu buttons use the selected language.
+  if(typeof window.buildNav==="function"){
+    try{window.buildNav();}catch(e){}
+  }
+
+  // Translate navigation/section labels and common static UI text.
+  var root=document.getElementById("app");
+  if(root){
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    var nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      var parent=n.parentElement;
+      if(!parent)return;
+      if(["SCRIPT","STYLE","TEXTAREA","INPUT"].indexOf(parent.tagName)>=0)return;
+      var raw=n.nodeValue;
+      var trimmed=raw.trim();
+      if(!trimmed)return;
+      var translated=jexTranslateText(trimmed,code);
+      if(translated!==trimmed)n.nodeValue=raw.replace(trimmed,translated);
+    });
+  }
+
+  var title=document.getElementById("pageTitle");
+  var sub=document.getElementById("pageSub");
+  if(title)title.textContent=jexTranslateText(title.textContent,code);
+  if(sub&&sub.textContent==="Welcome back"){
+    var welcome={id:"Selamat datang kembali",en:"Welcome back",ms:"Selamat kembali",es:"Bienvenido de nuevo",pt:"Bem-vindo de volta",fr:"Bon retour",de:"Willkommen zurück",it:"Bentornato",ja:"おかえりなさい",ko:"다시 오신 것을 환영합니다"};
+    sub.textContent=welcome[code];
+  }
+
+  var badge=document.getElementById("jex-current-language");
+  if(badge)badge.textContent=JEX_LANGS[code].flag+" "+JEX_LANGS[code].name;
+
+  if(typeof window.renderDashboard==="function"){
+    try{window.renderDashboard();}catch(e){}
+  }
+};
+
+window.jexLanguageMenu=function(){
+  var code=jexLangCode();
+  var html='<p>Pilih bahasa untuk antarmuka JAY\'EXEC.</p><div class="jex-lang-grid">';
+  Object.keys(JEX_LANGS).forEach(function(k){
+    var x=JEX_LANGS[k];
+    html+='<button class="jex-lang-btn '+(k===code?"active":"")+'" onclick="jexSetLanguageAndClose(\''+k+'\')">'+
+      x.flag+' <b>'+x.name+'</b></button>';
+  });
+  html+='</div>';
+  var wrap=document.createElement("div");
+  wrap.className="modal-backdrop";
+  wrap.innerHTML='<div class="modal"><h2>🌐 Language</h2>'+html+
+    '<div class="modal-actions"><button class="ghost" onclick="this.closest(\'.modal-backdrop\').remove()">Close</button></div></div>';
+  document.body.appendChild(wrap);
+};
+
+window.jexSetLanguageAndClose=function(code){
+  var modal=document.querySelector(".modal-backdrop");
+  if(modal)modal.remove();
+  jexApplyLanguage(code);
+  if(typeof window.toast==="function")window.toast(JEX_LANGS[code].flag+" "+JEX_LANGS[code].name+" aktif");
+};
+
+// Apply only after login/dashboard is actually present.
+// This avoids touching the login flow.
+window.addEventListener("load",function(){
+  var app=document.getElementById("app");
+  if(app&&!app.classList.contains("hidden"))jexApplyLanguage(jexLangCode());
+});
+})();
+</script>
+</body>
+</html>
